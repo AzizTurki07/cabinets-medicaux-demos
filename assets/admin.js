@@ -7,7 +7,12 @@
   let tab = "cabinet";
   let EL = "fr"; // editing language
   let dirty = false;
-  let password = "";
+  const imgCache = {}; // photo path -> data URL, while the site republishes
+  /* Photos saved as files ("photos/x.jpg") live next to the site, one folder up from /admin/ */
+  function srcOf(v) {
+    if (!v || /^(data:|https?:|\/)/.test(v)) return v;
+    return imgCache[v] || "../" + v;
+  }
   const app = document.getElementById("app");
 
   const SECTION_TYPES = {
@@ -101,8 +106,8 @@
   function img(path, label, o = {}) {
     const v = get(path);
     return `<div class="f"><span>${esc(label)}</span><div class="imgbox ${o.round ? "round" : ""}">
-      ${v ? `<img src="${esc(v)}" alt="">` : `<div class="noimg">${icon("image")}<small>Aucune photo</small></div>`}
-      <div class="imgact"><button class="b2" data-upload="${path}" ${o.logo ? 'data-logo="1"' : ""}>${icon("upload")}${v ? "Changer" : "Ajouter une photo"}</button>
+      ${v ? `<img src="${esc(srcOf(v))}" alt="">` : `<div class="noimg">${icon("image")}<small>Aucune photo</small></div>`}
+      <div class="imgact"><label class="b2">${icon("upload")}${v ? "Changer" : "Ajouter une photo"}<input type="file" accept="image/*" hidden data-upload="${path}" ${o.logo ? 'data-logo="1"' : ""}></label>
       ${v ? `<button class="b2 danger" data-clear="${path}">${icon("trash-2")}Retirer</button>` : ""}</div></div>${o.help ? `<small>${esc(o.help)}</small>` : ""}</div>`;
   }
   function listCtl(listPath, i, len) {
@@ -246,14 +251,14 @@
     if (s.type === "gallery")
       body += `<div class="galed">${(s.images || [])
         .map(
-          (im, j) => `<div class="gi">${im.src ? `<img src="${esc(im.src)}" alt="">` : `<div class="noimg">${icon("image")}<small>Emplacement vide</small></div>`}
+          (im, j) => `<div class="gi">${im.src ? `<img src="${esc(srcOf(im.src))}" alt="">` : `<div class="noimg">${icon("image")}<small>Emplacement vide</small></div>`}
           <input value="${esc(C.t(im.caption, EL))}" data-p="${p}.images.${j}.caption" data-bi="1" placeholder="Légende">
-          <div class="gi-act"><button class="ib" data-upload="${p}.images.${j}.src" title="Choisir une photo">${icon("upload")}</button>
+          <div class="gi-act"><label class="ib" title="Choisir une photo">${icon("upload")}<input type="file" accept="image/*" hidden data-upload="${p}.images.${j}.src"></label>
           <button class="ib" data-move="${p}.images" data-i="${j}" data-d="-1" ${j === 0 ? "disabled" : ""}>${icon("arrow-left")}</button>
           <button class="ib" data-move="${p}.images" data-i="${j}" data-d="1" ${j === s.images.length - 1 ? "disabled" : ""}>${icon("arrow-right")}</button>
           <button class="ib danger" data-del="${p}.images" data-i="${j}">${icon("trash-2")}</button></div></div>`
         )
-        .join("")}<button class="gi gi-add" data-add-photos="${p}.images">${icon("image-plus")}<span>Ajouter des photos</span></button></div>`;
+        .join("")}<label class="gi gi-add">${icon("image-plus")}<span>Ajouter des photos</span><input type="file" accept="image/*" multiple hidden data-add-photos="${p}.images"></label></div>`;
     return `<div class="item sec-item ${s.hidden ? "is-hidden" : ""}"><div class="item-h"><span class="sec-tag">${icon(T.icon)}${esc(T.label)}</span>
       <strong>${esc(C.t(s.title, EL))}</strong>
       <div class="ctl"><button class="ib" title="${s.hidden ? "Afficher" : "Masquer"}" data-toggle-hide="${i}">${icon(s.hidden ? "eye-off" : "eye")}</button></div>${listCtl("sections", i, len)}</div>
@@ -272,6 +277,7 @@
       <a href="../" target="_blank">${icon("external-link")}Voir le site</a>
       ${cfg.mode === "demo" ? `<button data-reset>${icon("rotate-ccw")}Réinitialiser la démo</button>` : ""}
       <button data-export>${icon("download")}Exporter (content.json)</button>
+      ${cfg.mode !== "demo" ? `<button data-logout>${icon("log-out")}Se déconnecter</button>` : ""}
     </div>
   </aside>
   <section class="main">
@@ -285,8 +291,6 @@
   </section>
   <aside class="preview"><div class="pv-h">${icon("monitor-smartphone")}Aperçu <small>(mis à jour à l'enregistrement)</small></div><iframe id="pv" src="../?embed=1"></iframe></aside>
 </div>
-<input type="file" id="file" accept="image/*" hidden>
-<input type="file" id="files" accept="image/*" multiple hidden>
 <div class="toast" id="toast"></div>`;
     C.refreshIcons();
   }
@@ -325,14 +329,7 @@
       r.readAsDataURL(file);
     });
   }
-  function pick(multi) {
-    return new Promise((res) => {
-      const inp = document.getElementById(multi ? "files" : "file");
-      inp.value = "";
-      inp.onchange = () => res([...inp.files]);
-      inp.click();
-    });
-  }
+
 
   /* ---------- events ---------- */
   function rememberOpen() {
@@ -362,8 +359,24 @@
     if (el.type === "color") el.nextElementSibling.textContent = el.value;
     if (el.dataset.icon) el.closest(".icrow").querySelector(".icprev").innerHTML = icon(el.value), C.refreshIcons();
   });
-  app.addEventListener("change", (e) => {
+  app.addEventListener("change", async (e) => {
     const el = e.target;
+    if (el.type === "file") {
+      const files = [...el.files];
+      if (!files.length) return;
+      rememberOpen();
+      if (el.dataset.upload) {
+        try { set(el.dataset.upload, await readImage(files[0], !!el.dataset.logo)); } catch (err) { return toast("Image illisible.", true); }
+      } else if (el.dataset.addPhotos) {
+        const arr = get(el.dataset.addPhotos);
+        for (const f of files) {
+          try { arr.push({ src: await readImage(f), caption: { fr: "", en: "" } }); } catch (err) {}
+        }
+        markDirty();
+      }
+      rerender();
+      return;
+    }
     if (el.dataset.chk) set(el.dataset.p, el.checked);
     if (el.dataset.closed) {
       const d = Number(el.dataset.closed);
@@ -424,29 +437,15 @@
     }
     if (ds.addItem) { rememberOpen(); get(ds.addItem).push({ icon: "check", title: { fr: "" }, text: { fr: "" } }); markDirty(); rerender(); return; }
     if (ds.addFaq) { rememberOpen(); get(ds.addFaq).push({ q: { fr: "" }, a: { fr: "" } }); markDirty(); rerender(); return; }
-    if (ds.upload) {
-      const [f] = await pick(false);
-      if (!f) return;
-      try { set(ds.upload, await readImage(f, !!ds.logo)); rememberOpen(); rerender(); } catch (err) { toast("Image illisible.", true); }
-      return;
-    }
-    if (ds.addPhotos) {
-      const fs = await pick(true);
-      if (!fs.length) return;
-      const arr = get(ds.addPhotos);
-      for (const f of fs) {
-        try { arr.push({ src: await readImage(f), caption: { fr: "", en: "" } }); } catch (err) {}
-      }
-      rememberOpen(); markDirty(); rerender(); return;
-    }
     if (ds.clear) { set(ds.clear, ""); rememberOpen(); rerender(); return; }
     if (ds.reset !== undefined) {
       if (!confirm("Revenir au contenu d'origine de la démo ? Vos modifications seront perdues.")) return;
       C.resetDemo();
-      D = await C.loadOriginal();
+      D = normalize(await C.loadOriginal());
       dirty = false; rerender(); toast("Démo réinitialisée.");
       return;
     }
+    if (ds.logout !== undefined) return logout();
     if (ds.export !== undefined) {
       const blob = new Blob([JSON.stringify(D, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -457,16 +456,71 @@
     }
   });
 
+  /* ---------- save service (mode "api") ---------- */
+  const API = (cfg.api || "").replace(/\/+$/, "");
+  const TOKEN_KEY = "cab:token:" + cfg.slug;
+  let baseSha = "";
+  async function api(method, path, body) {
+    const tok = localStorage.getItem(TOKEN_KEY);
+    const res = await fetch(API + path, {
+      method,
+      headers: { "Content-Type": "application/json", ...(tok ? { Authorization: "Bearer " + tok } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      const err = new Error(data.error || "Erreur " + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+  /** Copy of D where every uploaded photo (data URL) is replaced by a file path. */
+  function extractPhotos() {
+    const images = {};
+    const map = new Map();
+    const copy = JSON.parse(JSON.stringify(D), (k, v) => {
+      if (typeof v === "string" && v.startsWith("data:image/")) {
+        if (!map.has(v)) {
+          const ext = v.startsWith("data:image/png") ? "png" : v.startsWith("data:image/webp") ? "webp" : "jpg";
+          const path = "photos/" + new Date().toISOString().slice(0, 10) + "-" + C.uid() + C.uid() + "." + ext;
+          map.set(v, path);
+          images[path] = v;
+        }
+        return map.get(v);
+      }
+      return v;
+    });
+    return { copy, images, map };
+  }
+
   async function save() {
+    const btn = document.getElementById("saveBtn");
+    btn.disabled = true;
     try {
-      await C.saveContent(D, password);
+      if (cfg.mode === "demo") {
+        await C.saveContent(D);
+        toast("Enregistré ✓");
+      } else {
+        document.getElementById("saveState").textContent = "Enregistrement…";
+        const { copy, images, map } = extractPhotos();
+        const r = await api("POST", "/save", { site: cfg.slug, content: copy, images, baseSha });
+        baseSha = r.sha;
+        // keep showing the uploaded photos while the site republishes
+        map.forEach((path, dataUrl) => (imgCache[path] = dataUrl));
+        D = copy;
+        toast("Enregistré ✓ — le site sera à jour dans 1 à 2 minutes.");
+      }
       dirty = false;
-      document.getElementById("saveBtn").disabled = true;
       document.getElementById("saveState").textContent = "Tout est enregistré";
-      toast(cfg.mode === "demo" ? "Enregistré ✓" : "Enregistré ✓ — le site sera à jour dans 1 à 2 minutes.");
       const pv = document.getElementById("pv");
-      if (pv) pv.src = pv.src;
+      if (pv) setTimeout(() => (pv.src = pv.src), cfg.mode === "demo" ? 0 : 60000);
+      if (cfg.mode !== "demo") { rememberOpen(); rerender(); }
     } catch (err) {
+      btn.disabled = false;
+      document.getElementById("saveState").textContent = "Modifications non enregistrées";
+      if (err.status === 401) { toast(err.message, true); setTimeout(() => login(true), 1500); return; }
       const full = /quota/i.test(err.name + err.message);
       toast(full ? "Espace de démo plein : retirez quelques photos puis réessayez." : "Échec de l'enregistrement : " + err.message, true);
     }
@@ -476,26 +530,49 @@
   });
 
   /* ---------- login ---------- */
-  function login() {
+  function login(expired) {
     app.innerHTML = `<div class="login"><form id="lf">${icon("shield-plus")}<h1>Espace médecin</h1>
       <p>${esc(C.t(D.cabinet.name, "fr"))}</p>
       ${cfg.mode === "demo"
         ? `<p class="demo-note">${icon("info")}<span>Démonstration : aucun mot de passe requis.</span></p>`
-        : `<label class="f"><span>Mot de passe</span><input type="password" id="pw" required autocomplete="current-password"></label>`}
-      <button class="b1" type="submit">Entrer</button><a href="../">← Retour au site</a></form></div>`;
+        : `${expired ? `<p class="demo-note">${icon("info")}<span>Votre session a expiré. Reconnectez-vous ; vos modifications non enregistrées sont conservées.</span></p>` : ""}
+           <label class="f"><span>Identifiant</span><input id="us" required autocomplete="username" autocapitalize="none"></label>
+           <label class="f"><span>Mot de passe</span><input type="password" id="pw" required autocomplete="current-password"></label>
+           <p class="lerr" id="lerr"></p>`}
+      <button class="b1" type="submit" id="lbtn">Entrer</button><a href="../">← Retour au site</a></form></div>`;
     C.refreshIcons();
-    document.getElementById("lf").addEventListener("submit", (e) => {
+    document.getElementById("lf").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pw = document.getElementById("pw");
-      if (pw) password = pw.value;
-      shell();
+      if (cfg.mode === "demo") return shell();
+      const b = document.getElementById("lbtn");
+      b.disabled = true;
+      try {
+        const r = await api("POST", "/login", { site: cfg.slug, user: document.getElementById("us").value, password: document.getElementById("pw").value });
+        localStorage.setItem(TOKEN_KEY, r.token);
+        if (expired) shell();
+        else await openEditor();
+      } catch (err) {
+        document.getElementById("lerr").textContent = err.message;
+        b.disabled = false;
+      }
     });
   }
+  function logout() {
+    if (dirty && !confirm("Des modifications ne sont pas enregistrées. Se déconnecter quand même ?")) return;
+    localStorage.removeItem(TOKEN_KEY);
+    dirty = false;
+    login();
+  }
+  /** api mode: load the latest content straight from the repository. */
+  async function openEditor() {
+    const r = await api("GET", "/content?site=" + encodeURIComponent(cfg.slug));
+    D = normalize(r.content);
+    baseSha = r.sha;
+    shell();
+  }
 
-  (async function () {
-    try {
-      D = (await C.loadContent()).data;
-      D.meta = D.meta || {};
+  function normalize(D) {
+    D.meta = D.meta || {};
       D.hours = D.hours || [];
       for (let d = 0; d < 7; d++) if (!D.hours.find((h) => Number(h.d) === d)) D.hours.push({ d, closed: true });
       D.doctors = D.doctors || [];
@@ -506,6 +583,17 @@
       D.sections = D.sections || [];
       D.contact = D.contact || {};
       D.booking = D.booking || {};
+      return D;
+  }
+
+  (async function () {
+    try {
+      // Public content first (cabinet name on the login screen; the demo edits this copy).
+      D = normalize((await C.loadContent()).data);
+      if (cfg.mode === "demo") return login();
+      if (localStorage.getItem(TOKEN_KEY)) {
+        try { return await openEditor(); } catch (e) { if (e.status !== 401 && e.status !== 403) throw e; localStorage.removeItem(TOKEN_KEY); }
+      }
       login();
     } catch (e) {
       app.innerHTML = "<p style='padding:2rem'>Impossible de charger le contenu : " + esc(e.message) + "</p>";

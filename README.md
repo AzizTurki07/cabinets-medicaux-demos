@@ -34,16 +34,12 @@ Then open http://localhost:8737
 - In `tools/build-demos.mjs`, set `DEMO_WHATSAPP` to your own number. A doctor who tries the form during a demo will then see the request arrive on your phone.
 - The doctor area works in **demo mode**: changes stay in the browser only, so each visitor can try it without breaking anything. The "Réinitialiser la démo" button restores the original content.
 
-## Making a client's site
+## Making a client's site (with login and live editing)
 
-1. Copy `assets/` and one `demos/<specialty>/` folder into a new repository.
-2. Edit its `content.json` (or use the doctor area, then "Exporter").
-3. Turn on GitHub Pages, then connect the domain (`.tn` or `.com`).
+See [save-service/README.md](save-service/README.md): one-time setup of the save service, then 5 steps per client.
 
-## Doctor area for real clients (still to do)
-
-GitHub Pages serves static files only. For a doctor's changes to go live, the admin needs a small save service, such as a free Cloudflare Worker. The service checks the doctor's password, then commits `content.json` to the repository through the GitHub API, and the site updates within about a minute. The admin already supports this mode:
-
-```js
-window.CABINET = { slug: "dr-x", content: "content.json", mode: "api", api: "https://<worker>/save" };
+```
+tools/new-client.mjs    creates clients/<site>/ from a demo (private repo + Cloudflare Pages)
+tools/add-user.mjs      creates or resets a doctor's login
+save-service/worker.js  the save service (Cloudflare Worker)
 ```
