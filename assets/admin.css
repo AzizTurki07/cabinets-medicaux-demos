@@ -136,3 +136,13 @@ input[type="time"] { width: auto; padding: 7px 8px; }
   .htable td, .htable th { padding: 8px 6px; }
   .htable input[type="time"] { width: 86px; font-size: 0.8rem; }
 }
+
+/* News & doctor page editors */
+.subbox { border: 1px dashed #c7d2fe; background: #f5f7ff; border-radius: 12px; padding: 14px; margin-top: 6px; }
+.subbox > strong { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #3730a3; font-size: 0.92rem; }
+.grid3b { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0 14px; }
+.item-h .date { color: var(--mut); font-size: 0.82rem; white-space: nowrap; }
+.posts-ed { margin-top: 16px; }
+.panel .demo-note { margin: 0 0 16px; }
+.demo-note.warn { background: #f0f9ff; border-color: #bae6fd; color: #075985; }
+@media (max-width: 760px) { .grid3b { grid-template-columns: 1fr; } }

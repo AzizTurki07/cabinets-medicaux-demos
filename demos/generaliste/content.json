@@ -3,7 +3,8 @@
     "theme": "chaleur",
     "primary": "#b4532a",
     "accent": "#e9b872",
-    "icon": "stethoscope"
+    "icon": "stethoscope",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme d'échographie générale",
           "en": "Diploma in general ultrasound"
         }
-      ]
+      ],
+      "id": "dr-karim-ben-salah"
     }
   ],
   "sections": [
@@ -139,6 +141,14 @@
       "title": {
         "fr": "Votre médecin",
         "en": "Your doctor"
+      }
+    },
+    {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
       }
     },
     {
@@ -258,5 +268,52 @@
     "whatsapp": true,
     "medtn": "",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "journees-medecine-generale",
+      "type": "seminaire",
+      "date": "2026-11-08",
+      "place": {
+        "fr": "Sousse",
+        "en": "Sousse"
+      },
+      "title": {
+        "fr": "Intervention aux journées de médecine générale de Sousse",
+        "en": "Talk at the Sousse general practice days"
+      },
+      "excerpt": {
+        "fr": "Le Dr. Ben Salah a présenté le suivi du diabète en médecine de ville.",
+        "en": "Dr. Ben Salah spoke on diabetes follow-up in community practice."
+      },
+      "body": {
+        "fr": "Lors des journées de médecine générale de Sousse, le Dr. Ben Salah a animé un atelier sur le suivi du patient diabétique de type 2 au cabinet : dépistage des complications, éducation et coordination avec les spécialistes.",
+        "en": "At the Sousse general practice days, Dr. Ben Salah led a workshop on following type 2 diabetic patients in practice: screening for complications, patient education and coordination with specialists."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "campagne-grippe-2026",
+      "type": "cabinet",
+      "date": "2026-10-01",
+      "place": "",
+      "title": {
+        "fr": "Vaccination contre la grippe : c'est le moment",
+        "en": "Flu vaccination: now is the time"
+      },
+      "excerpt": {
+        "fr": "Le vaccin antigrippal est disponible au cabinet.",
+        "en": "The flu vaccine is available at the practice."
+      },
+      "body": {
+        "fr": "La vaccination est particulièrement recommandée aux personnes de plus de 65 ans, aux femmes enceintes et aux personnes atteintes de maladies chroniques. Présentez-vous aux heures de consultation, avec ou sans rendez-vous.",
+        "en": "Vaccination is especially recommended for people over 65, pregnant women and people with chronic conditions. Come during consultation hours, with or without an appointment."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

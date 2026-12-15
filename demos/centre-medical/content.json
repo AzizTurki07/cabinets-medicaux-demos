@@ -3,7 +3,8 @@
     "theme": "clinique",
     "primary": "#1e3a8a",
     "accent": "#14b8a6",
-    "icon": "hospital"
+    "icon": "hospital",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -41,7 +42,34 @@
           "fr": "Faculté de Médecine de Tunis",
           "en": "Faculty of Medicine of Tunis"
         }
-      ]
+      ],
+      "id": "dr-hichem-mejri",
+      "about": {
+        "fr": "Le Dr. Mejri exerce la médecine générale depuis 2008. Il assure le suivi des familles du quartier et coordonne les soins avec les spécialistes du centre.\n\nIl porte une attention particulière à la prévention et à l'éducation des patients atteints de maladies chroniques.",
+        "en": "Dr. Mejri has practised general medicine since 2008. He cares for local families and coordinates care with the centre's specialists.\n\nHe focuses on prevention and education for patients with chronic conditions."
+      },
+      "expertise": [
+        {
+          "fr": "Diabète et hypertension",
+          "en": "Diabetes and high blood pressure"
+        },
+        {
+          "fr": "Médecine du sport",
+          "en": "Sports medicine"
+        },
+        {
+          "fr": "Échographie de premier recours",
+          "en": "Point-of-care ultrasound"
+        }
+      ],
+      "schedule": {
+        "fr": "Du lundi au vendredi, journée continue",
+        "en": "Monday to Friday, all day"
+      },
+      "languages": {
+        "fr": "Arabe, français, anglais",
+        "en": "Arabic, French, English"
+      }
     },
     {
       "name": "Dr. Amel Bouaziz",
@@ -59,7 +87,34 @@
           "fr": "Spécialiste en pédiatrie",
           "en": "Paediatrics specialist"
         }
-      ]
+      ],
+      "id": "dr-amel-bouaziz",
+      "about": {
+        "fr": "Pédiatre formée à l'hôpital d'enfants Béchir Hamza de Tunis, le Dr. Bouaziz suit les enfants de la naissance à l'adolescence.",
+        "en": "Trained at Béchir Hamza Children's Hospital in Tunis, Dr. Bouaziz cares for children from birth to adolescence."
+      },
+      "expertise": [
+        {
+          "fr": "Suivi du nourrisson",
+          "en": "Baby check-ups"
+        },
+        {
+          "fr": "Vaccinations",
+          "en": "Vaccinations"
+        },
+        {
+          "fr": "Asthme de l'enfant",
+          "en": "Childhood asthma"
+        }
+      ],
+      "schedule": {
+        "fr": "Lundi, mardi, jeudi et samedi matin",
+        "en": "Monday, Tuesday, Thursday and Saturday morning"
+      },
+      "languages": {
+        "fr": "Arabe, français",
+        "en": "Arabic, French"
+      }
     },
     {
       "name": "Dr. Nour Saidi",
@@ -77,7 +132,34 @@
           "fr": "Diplôme d'échographie obstétricale",
           "en": "Diploma in obstetric ultrasound"
         }
-      ]
+      ],
+      "id": "dr-nour-saidi",
+      "about": {
+        "fr": "Le Dr. Saidi accompagne les femmes pour leur suivi gynécologique et leur grossesse. Les échographies obstétricales sont réalisées au centre.",
+        "en": "Dr. Saidi supports women with gynaecological care and pregnancy follow-up. Obstetric ultrasounds are performed at the centre."
+      },
+      "expertise": [
+        {
+          "fr": "Suivi de grossesse",
+          "en": "Pregnancy care"
+        },
+        {
+          "fr": "Échographie obstétricale",
+          "en": "Obstetric ultrasound"
+        },
+        {
+          "fr": "Contraception",
+          "en": "Contraception"
+        }
+      ],
+      "schedule": {
+        "fr": "Mardi, mercredi et vendredi",
+        "en": "Tuesday, Wednesday and Friday"
+      },
+      "languages": {
+        "fr": "Arabe, français, anglais",
+        "en": "Arabic, French, English"
+      }
     },
     {
       "name": "Dr. Walid Ferchichi",
@@ -95,7 +177,34 @@
           "fr": "Diplôme d'échocardiographie",
           "en": "Diploma in echocardiography"
         }
-      ]
+      ],
+      "id": "dr-walid-ferchichi",
+      "about": {
+        "fr": "Cardiologue, le Dr. Ferchichi réalise au centre les électrocardiogrammes, échographies cardiaques et épreuves d'effort.",
+        "en": "Cardiologist Dr. Ferchichi performs ECGs, echocardiograms and stress tests at the centre."
+      },
+      "expertise": [
+        {
+          "fr": "Hypertension artérielle",
+          "en": "High blood pressure"
+        },
+        {
+          "fr": "Échocardiographie",
+          "en": "Echocardiography"
+        },
+        {
+          "fr": "Réadaptation cardiaque",
+          "en": "Cardiac rehabilitation"
+        }
+      ],
+      "schedule": {
+        "fr": "Lundi, mercredi et jeudi",
+        "en": "Monday, Wednesday and Thursday"
+      },
+      "languages": {
+        "fr": "Arabe, français",
+        "en": "Arabic, French"
+      }
     },
     {
       "name": "Dr. Salma Khelifi",
@@ -113,7 +222,34 @@
           "fr": "Spécialiste en radiologie",
           "en": "Radiology specialist"
         }
-      ]
+      ],
+      "id": "dr-salma-khelifi",
+      "about": {
+        "fr": "Radiologue, le Dr. Khelifi dirige le service d'imagerie du centre : radiographie, échographie et mammographie, avec des comptes rendus remis rapidement.",
+        "en": "Radiologist Dr. Khelifi runs the centre's imaging department: X-ray, ultrasound and mammography, with quick reports."
+      },
+      "expertise": [
+        {
+          "fr": "Mammographie",
+          "en": "Mammography"
+        },
+        {
+          "fr": "Échographie",
+          "en": "Ultrasound"
+        },
+        {
+          "fr": "Radiographie",
+          "en": "X-ray"
+        }
+      ],
+      "schedule": {
+        "fr": "Du lundi au samedi matin",
+        "en": "Monday to Saturday morning"
+      },
+      "languages": {
+        "fr": "Arabe, français",
+        "en": "Arabic, French"
+      }
     }
   ],
   "sections": [
@@ -307,6 +443,14 @@
       ]
     },
     {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
+    },
+    {
       "id": "faq",
       "type": "faq",
       "title": {
@@ -414,5 +558,121 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": "https://www.dabadoc.com/tn/"
-  }
+  },
+  "posts": [
+    {
+      "id": "ouverture-radiologie",
+      "type": "cabinet",
+      "date": "2026-11-25",
+      "place": "",
+      "title": {
+        "fr": "Le service de radiologie s'agrandit",
+        "en": "The radiology department is expanding"
+      },
+      "excerpt": {
+        "fr": "Une nouvelle salle d'échographie ouvre au premier étage.",
+        "en": "A new ultrasound room opens on the first floor."
+      },
+      "body": {
+        "fr": "Pour réduire les délais, le centre ouvre une deuxième salle d'échographie. Les rendez-vous de radiologie sont désormais possibles le samedi matin.",
+        "en": "To reduce waiting times, the centre is opening a second ultrasound room. Radiology appointments are now available on Saturday mornings."
+      },
+      "image": "",
+      "link": "",
+      "doctor": "dr-salma-khelifi"
+    },
+    {
+      "id": "congres-cardio-ferchichi",
+      "type": "congres",
+      "date": "2026-10-24",
+      "place": {
+        "fr": "Hammamet",
+        "en": "Hammamet"
+      },
+      "title": {
+        "fr": "Le Dr. Ferchichi au congrès de cardiologie",
+        "en": "Dr. Ferchichi at the cardiology conference"
+      },
+      "excerpt": {
+        "fr": "Présentation d'un poster sur la réadaptation cardiaque.",
+        "en": "Poster presentation on cardiac rehabilitation."
+      },
+      "body": {
+        "fr": "Le Dr. Walid Ferchichi a présenté un poster sur la réadaptation cardiaque après infarctus lors du congrès national de cardiologie.",
+        "en": "Dr. Walid Ferchichi presented a poster on cardiac rehabilitation after heart attack at the national cardiology conference."
+      },
+      "image": "",
+      "link": "",
+      "doctor": "dr-walid-ferchichi"
+    },
+    {
+      "id": "vaccination-enfants",
+      "type": "seminaire",
+      "date": "2026-09-12",
+      "place": {
+        "fr": "Tunis",
+        "en": "Tunis"
+      },
+      "title": {
+        "fr": "Rencontre parents : la rentrée et les vaccins",
+        "en": "Parents' meeting: back to school and vaccines"
+      },
+      "excerpt": {
+        "fr": "Le Dr. Bouaziz a répondu aux questions des parents.",
+        "en": "Dr. Bouaziz answered parents' questions."
+      },
+      "body": {
+        "fr": "À la rentrée, le Dr. Amel Bouaziz a animé une rencontre avec les parents sur le calendrier vaccinal et les certificats scolaires.",
+        "en": "At the start of the school year, Dr. Amel Bouaziz held a meeting with parents on the vaccination schedule and school certificates."
+      },
+      "image": "",
+      "link": "",
+      "doctor": "dr-amel-bouaziz"
+    },
+    {
+      "id": "publication-saidi",
+      "type": "publication",
+      "date": "2026-06-15",
+      "place": "",
+      "title": {
+        "fr": "Publication sur le diabète gestationnel",
+        "en": "Publication on gestational diabetes"
+      },
+      "excerpt": {
+        "fr": "Le Dr. Saidi co-signe une étude tunisienne.",
+        "en": "Dr. Saidi co-authors a Tunisian study."
+      },
+      "body": {
+        "fr": "Le Dr. Nour Saidi est co-autrice d'une étude sur le dépistage du diabète gestationnel, publiée dans une revue médicale tunisienne.",
+        "en": "Dr. Nour Saidi co-authored a study on gestational diabetes screening, published in a Tunisian medical journal."
+      },
+      "image": "",
+      "link": "",
+      "doctor": "dr-nour-saidi"
+    },
+    {
+      "id": "formation-echo-mejri",
+      "type": "formation",
+      "date": "2026-04-05",
+      "place": {
+        "fr": "Sousse",
+        "en": "Sousse"
+      },
+      "title": {
+        "fr": "Formation en échographie pour le Dr. Mejri",
+        "en": "Ultrasound training for Dr. Mejri"
+      },
+      "excerpt": {
+        "fr": "L'échographie de premier recours arrive en médecine générale.",
+        "en": "Point-of-care ultrasound comes to general practice."
+      },
+      "body": {
+        "fr": "Le Dr. Hichem Mejri a suivi une formation en échographie de premier recours, utile pour orienter plus vite certains diagnostics.",
+        "en": "Dr. Hichem Mejri completed training in point-of-care ultrasound, which helps guide some diagnoses faster."
+      },
+      "image": "",
+      "link": "",
+      "doctor": "dr-hichem-mejri"
+    }
+  ]
 }

@@ -3,7 +3,8 @@
     "theme": "chaleur",
     "primary": "#4d6b53",
     "accent": "#c9a66b",
-    "icon": "brain"
+    "icon": "brain",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme d'addictologie",
           "en": "Diploma in addiction medicine"
         }
-      ]
+      ],
+      "id": "dr-rim-haddad"
     }
   ],
   "sections": [
@@ -147,6 +149,14 @@
       "text": {
         "fr": "Tout ce qui est dit en consultation reste strictement confidentiel, conformément au secret médical.\n\nLa salle d'attente est aménagée pour préserver la discrétion de chacun.",
         "en": "Everything said in consultation remains strictly confidential, under medical secrecy.\n\nThe waiting room is arranged to protect everyone's privacy."
+      }
+    },
+    {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
       }
     },
     {
@@ -252,5 +262,55 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "journee-sante-mentale",
+      "type": "seminaire",
+      "date": "2026-10-10",
+      "place": {
+        "fr": "Bizerte",
+        "en": "Bizerte"
+      },
+      "title": {
+        "fr": "Journée mondiale de la santé mentale",
+        "en": "World Mental Health Day"
+      },
+      "excerpt": {
+        "fr": "Une conférence grand public sur le stress au travail.",
+        "en": "A public talk on workplace stress."
+      },
+      "body": {
+        "fr": "Le Dr. Haddad est intervenue lors d'une conférence ouverte au public sur le stress et l'épuisement professionnel, à Bizerte.",
+        "en": "Dr. Haddad spoke at a public talk on stress and burnout in Bizerte."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "formation-tcc",
+      "type": "formation",
+      "date": "2026-03-07",
+      "place": {
+        "fr": "Tunis",
+        "en": "Tunis"
+      },
+      "title": {
+        "fr": "Formation en thérapie des troubles du sommeil",
+        "en": "Training in insomnia therapy"
+      },
+      "excerpt": {
+        "fr": "Une approche sans médicament de l'insomnie.",
+        "en": "A drug-free approach to insomnia."
+      },
+      "body": {
+        "fr": "Le Dr. Haddad a complété une formation en thérapie cognitivo-comportementale de l'insomnie, désormais proposée en consultation.",
+        "en": "Dr. Haddad completed training in cognitive behavioural therapy for insomnia, now offered in consultation."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

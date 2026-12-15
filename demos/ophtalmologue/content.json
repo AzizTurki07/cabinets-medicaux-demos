@@ -3,7 +3,8 @@
     "theme": "clinique",
     "primary": "#1d4ed8",
     "accent": "#22d3ee",
-    "icon": "eye"
+    "icon": "eye",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme de rétine médicale",
           "en": "Diploma in medical retina"
         }
-      ]
+      ],
+      "id": "dr-mehdi-kammoun"
     }
   ],
   "sections": [
@@ -188,6 +190,14 @@
       }
     },
     {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
+    },
+    {
       "id": "faq",
       "type": "faq",
       "title": {
@@ -290,5 +300,52 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "congres-ophtalmo-sfax",
+      "type": "congres",
+      "date": "2026-09-27",
+      "place": {
+        "fr": "Sfax",
+        "en": "Sfax"
+      },
+      "title": {
+        "fr": "Congrès d'ophtalmologie de Sfax",
+        "en": "Sfax ophthalmology conference"
+      },
+      "excerpt": {
+        "fr": "Nouveautés sur la chirurgie de la cataracte et le glaucome.",
+        "en": "Updates on cataract surgery and glaucoma."
+      },
+      "body": {
+        "fr": "Le Dr. Kammoun a participé au congrès régional d'ophtalmologie de Sfax, consacré cette année aux implants multifocaux et au traitement du glaucome.",
+        "en": "Dr. Kammoun attended the regional ophthalmology conference in Sfax, which this year focused on multifocal lenses and glaucoma treatment."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "depistage-diabete",
+      "type": "cabinet",
+      "date": "2026-11-14",
+      "place": "",
+      "title": {
+        "fr": "Journée mondiale du diabète : contrôlez vos yeux",
+        "en": "World Diabetes Day: get your eyes checked"
+      },
+      "excerpt": {
+        "fr": "Un fond d'œil par an est recommandé aux patients diabétiques.",
+        "en": "An annual eye exam is recommended for diabetic patients."
+      },
+      "body": {
+        "fr": "La rétinopathie diabétique ne donne souvent aucun symptôme au début. Un examen annuel permet de la détecter tôt.",
+        "en": "Diabetic retinopathy often has no early symptoms. A yearly exam helps detect it early."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

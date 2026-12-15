@@ -49,6 +49,26 @@
       yourDoctor: "Votre médecin",
       diplomas: "Formation",
       photoSoon: "Photo à venir",
+      news: "Actualités",
+      newsIntro: "Congrès, formations, publications et nouvelles du cabinet.",
+      latest: "Dernières actualités",
+      allNews: "Toutes les actualités",
+      all: "Tout",
+      readMore: "Lire la suite",
+      back: "Retour",
+      home: "Accueil",
+      noPosts: "Aucune actualité pour le moment.",
+      profile: "Voir le profil",
+      bookWith: "Prendre rendez-vous avec",
+      expertise: "Domaines d'expertise",
+      languages: "Langues",
+      schedule: "Consultations",
+      postsBy: "Actualités de",
+      aboutDoc: "Présentation",
+      by: "par",
+      notFound: "Page introuvable.",
+      source: "En savoir plus",
+      types: { seminaire: "Séminaire", congres: "Congrès", formation: "Formation", publication: "Publication", cabinet: "Vie du cabinet", distinction: "Distinction" },
     },
     en: {
       book: "Book an appointment",
@@ -95,6 +115,26 @@
       yourDoctor: "Your doctor",
       diplomas: "Education",
       photoSoon: "Photo coming soon",
+      news: "News",
+      newsIntro: "Conferences, training, publications and practice news.",
+      latest: "Latest news",
+      allNews: "All news",
+      all: "All",
+      readMore: "Read more",
+      back: "Back",
+      home: "Home",
+      noPosts: "No news yet.",
+      profile: "View profile",
+      bookWith: "Book with",
+      expertise: "Areas of expertise",
+      languages: "Languages",
+      schedule: "Consultations",
+      postsBy: "News from",
+      aboutDoc: "About",
+      by: "by",
+      notFound: "Page not found.",
+      source: "Learn more",
+      types: { seminaire: "Seminar", congres: "Conference", formation: "Training", publication: "Publication", cabinet: "Practice news", distinction: "Award" },
     },
   };
 
@@ -119,34 +159,66 @@
     return String((D.contact && D.contact.whatsapp) || "").replace(/\D/g, "");
   }
 
+  /* ---------- Routing (query string, works on GitHub Pages) ---------- */
+  const BASE = location.pathname;
+  let PAGE = "home"; // home | news | post | doctor
+  let PARAM = "";
+  function route() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("article")) { PAGE = "post"; PARAM = q.get("article"); }
+    else if (q.get("medecin")) { PAGE = "doctor"; PARAM = q.get("medecin"); }
+    else if (q.has("actualites")) { PAGE = "news"; PARAM = q.get("actualites") || ""; }
+    else { PAGE = "home"; PARAM = ""; }
+  }
+  const link = {
+    home: (hash) => BASE + (hash ? "#" + hash : ""),
+    news: (type) => BASE + "?actualites" + (type ? "=" + encodeURIComponent(type) : ""),
+    post: (id) => BASE + "?article=" + encodeURIComponent(id),
+    doctor: (id) => BASE + "?medecin=" + encodeURIComponent(id),
+  };
+  const anchor = (id) => (PAGE === "home" ? "#" + id : link.home(id));
+  function posts() {
+    if (D.meta.blog === false) return [];
+    return (D.posts || []).filter((p) => !p.hidden).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    const dt = new Date(d + "T12:00:00");
+    if (isNaN(dt)) return d;
+    return dt.toLocaleDateString(L === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+  const TYPE_ICONS = { seminaire: "presentation", congres: "users", formation: "graduation-cap", publication: "book-open", cabinet: "building-2", distinction: "award" };
+  const doctorById = (id) => (D.doctors || []).find((d) => d.id === id);
+  const isMulti = () => (D.doctors || []).length > 1;
+
   /* ---------- Header ---------- */
   function header() {
     const navTypes = ["services", "about", "team", "gallery", "faq"];
     const nav = [];
     (D.sections || []).forEach((s) => {
       if (s.hidden) return;
-      if (navTypes.includes(s.type) && nav.length < 4 && !nav.find((n) => n.type === s.type)) {
+      if (navTypes.includes(s.type) && nav.length < (posts().length ? 3 : 4) && !nav.find((n) => n.type === s.type)) {
         const label = s.type === "team" && (D.doctors || []).length < 2 ? u.practitioner : u[s.type];
-        nav.push({ type: s.type, id: s.id, label: t(s.nav) || label });
+        nav.push({ type: s.type, href: anchor(s.id), label: t(s.nav) || label });
       }
     });
-    nav.push({ id: "contact", label: u.contact });
-    const multi = (D.doctors || []).length > 1;
+    if (posts().length) nav.push({ href: link.news(), label: u.news, on: PAGE === "news" || PAGE === "post" });
+    nav.push({ href: anchor("contact"), label: u.contact });
     return `
 <header class="hdr" id="top">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top">
+    <a class="brand" href="${esc(link.home())}">
       ${D.meta.logo ? `<img class="brand-logo" src="${esc(D.meta.logo)}" alt="">` : `<span class="brand-mark">${icon(D.meta.icon)}</span>`}
-      <span class="brand-txt"><strong>${esc(t(D.cabinet.name))}</strong><small>${esc(t(D.cabinet.specialty))}${multi ? "" : ""}</small></span>
+      <span class="brand-txt"><strong>${esc(t(D.cabinet.name))}</strong><small>${esc(t(D.cabinet.specialty))}</small></span>
     </a>
     <nav class="nav" id="nav">
-      ${nav.map((n) => `<a href="#${esc(n.id)}">${esc(n.label)}</a>`).join("")}
+      ${nav.map((n) => `<a href="${esc(n.href)}"${n.on ? ' class="on"' : ""}>${esc(n.label)}</a>`).join("")}
     </nav>
     <div class="hdr-act">
       <div class="lang" role="group" aria-label="Language">
         ${C.LANGS.map((l) => `<button data-lang="${l}" class="${l === L ? "on" : ""}">${l.toUpperCase()}</button>`).join("")}
       </div>
-      <a class="btn btn-sm" href="#contact">${esc(u.book)}</a>
+      <a class="btn btn-sm" href="${esc(anchor("contact"))}">${esc(u.book)}</a>
       <button class="burger" aria-label="${esc(u.menu)}" id="burger">${icon("menu")}</button>
     </div>
   </div>
@@ -236,15 +308,24 @@
     },
     team(s) {
       const docs = D.doctors || [];
-      return `${head(s, docs.length > 1 ? u.team : u.yourDoctor)}<div class="team ${docs.length === 1 ? "team-one" : ""}">${docs
-        .map(
-          (d) => `<article class="doc">
+      const multi = docs.length > 1;
+      return `${head(s, multi ? u.team : u.yourDoctor)}<div class="team ${docs.length === 1 ? "team-one" : ""}">${docs
+        .map((d) => {
+          const href = multi && d.id ? link.doctor(d.id) : "";
+          return `<article class="doc${href ? " doc-link" : ""}">
           <div class="doc-ph">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<span>${esc(initials(d.name))}</span>`}</div>
-          <div class="doc-txt"><h3>${esc(d.name)}</h3><p class="doc-role">${esc(t(d.role))}</p>${t(d.bio) ? C.paras(t(d.bio)) : ""}
-          ${(d.items || []).length ? `<ul class="doc-list">${d.items.map((i) => `<li>${icon("check")}${esc(t(i))}</li>`).join("")}</ul>` : ""}</div>
-        </article>`
-        )
+          <div class="doc-txt"><h3>${href ? `<a href="${esc(href)}">${esc(d.name)}</a>` : esc(d.name)}</h3><p class="doc-role">${esc(t(d.role))}</p>${t(d.bio) ? C.paras(t(d.bio)) : ""}
+          ${(d.items || []).length ? `<ul class="doc-list">${d.items.map((i) => `<li>${icon("check")}${esc(t(i))}</li>`).join("")}</ul>` : ""}
+          ${href ? `<a class="doc-more" href="${esc(href)}">${esc(u.profile)} →</a>` : ""}</div>
+        </article>`;
+        })
         .join("")}</div>`;
+    },
+    news(s) {
+      const ps = posts();
+      if (!ps.length) return "";
+      return `${head(s, u.latest)}<div class="posts">${ps.slice(0, s.count || 3).map(postCard).join("")}</div>
+        <p class="more-row"><a class="btn btn-ghost" href="${esc(link.news())}">${esc(u.allNews)} →</a></p>`;
     },
     gallery(s) {
       return `${head(s, u.gallery)}<div class="gal">${(s.images || [])
@@ -265,15 +346,101 @@
     },
   };
 
+  /* ---------- News & doctor pages ---------- */
+  function postMeta(p) {
+    const doc = doctorById(p.doctor);
+    return `<span class="ptype">${icon(TYPE_ICONS[p.type] || "newspaper")}${esc(u.types[p.type] || u.news)}</span>
+      <span>${esc(fmtDate(p.date))}</span>${p.place ? `<span>${icon("map-pin")}${esc(t(p.place))}</span>` : ""}${doc && isMulti() ? `<span>${esc(doc.name)}</span>` : ""}`;
+  }
+  function postCard(p) {
+    return `<article class="post">
+      <a class="post-media" href="${esc(link.post(p.id))}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="ph">${icon(TYPE_ICONS[p.type] || "newspaper")}</span>`}</a>
+      <div class="post-body"><div class="pmeta">${postMeta(p)}</div>
+      <h3><a href="${esc(link.post(p.id))}">${esc(t(p.title))}</a></h3>
+      <p>${esc(t(p.excerpt))}</p>
+      <a class="post-more" href="${esc(link.post(p.id))}">${esc(u.readMore)} →</a></div>
+    </article>`;
+  }
+  function pageHead(eyebrow, title, intro, crumbs) {
+    return `<section class="phead"><div class="wrap">
+      <nav class="crumbs"><a href="${esc(link.home())}">${esc(u.home)}</a>${(crumbs || []).map((c) => ` <span>/</span> ${c.href ? `<a href="${esc(c.href)}">${esc(c.label)}</a>` : esc(c.label)}`).join("")}</nav>
+      ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}
+    </div></section>`;
+  }
+  function newsPage() {
+    const all = posts();
+    const types = [...new Set(all.map((p) => p.type))];
+    const list = PARAM ? all.filter((p) => p.type === PARAM) : all;
+    return (
+      pageHead(t(D.cabinet.name), u.news, u.newsIntro) +
+      `<section class="sec"><div class="wrap">
+        ${types.length > 1 ? `<div class="pfilters"><a href="${esc(link.news())}" class="${!PARAM ? "on" : ""}">${esc(u.all)}</a>${types.map((ty) => `<a href="${esc(link.news(ty))}" class="${PARAM === ty ? "on" : ""}">${esc(u.types[ty] || ty)}</a>`).join("")}</div>` : ""}
+        ${list.length ? `<div class="posts">${list.map(postCard).join("")}</div>` : `<p class="empty">${esc(u.noPosts)}</p>`}
+      </div></section>`
+    );
+  }
+  function postPage() {
+    const p = posts().find((x) => x.id === PARAM);
+    if (!p) return pageHead("", u.notFound, "", [{ href: link.news(), label: u.news }]);
+    const doc = doctorById(p.doctor);
+    const more = posts().filter((x) => x.id !== p.id).slice(0, 3);
+    return (
+      pageHead("", t(p.title), "", [{ href: link.news(), label: u.news }]) +
+      `<section class="sec article-sec"><div class="wrap article">
+        <div class="pmeta">${postMeta(p)}</div>
+        ${p.image ? `<img class="article-img" src="${esc(p.image)}" alt="">` : ""}
+        <div class="article-body">${t(p.excerpt) ? `<p class="article-lead">${esc(t(p.excerpt))}</p>` : ""}${C.paras(t(p.body))}</div>
+        ${p.link ? `<p><a class="btn btn-ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${icon("external-link")}${esc(u.source)}</a></p>` : ""}
+        ${doc && isMulti() ? `<a class="author" href="${esc(link.doctor(doc.id))}"><span class="doc-ph sm">${doc.photo ? `<img src="${esc(doc.photo)}" alt="">` : esc(initials(doc.name))}</span><span><strong>${esc(doc.name)}</strong><small>${esc(t(doc.role))}</small></span></a>` : ""}
+        <p><a href="${esc(link.news())}">← ${esc(u.allNews)}</a></p>
+      </div></section>` +
+      (more.length ? `<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>${esc(u.latest)}</h2></div><div class="posts">${more.map(postCard).join("")}</div></div></section>` : "")
+    );
+  }
+  function doctorPage() {
+    const d = doctorById(PARAM);
+    if (!d) return pageHead("", u.notFound, "", []);
+    const team = (D.sections || []).find((s) => s.type === "team");
+    const dp = posts().filter((p) => p.doctor === d.id);
+    const langs = t(d.languages);
+    const sched = t(d.schedule);
+    return `
+<section class="dhero"><div class="wrap">
+  <nav class="crumbs"><a href="${esc(link.home())}">${esc(u.home)}</a> <span>/</span> <a href="${esc(link.home(team ? team.id : ""))}">${esc(u.team)}</a> <span>/</span> ${esc(d.name)}</nav>
+  <div class="dhero-in">
+    <div class="doc-ph lg">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<span>${esc(initials(d.name))}</span>`}</div>
+    <div>
+      <p class="eyebrow">${esc(t(d.role))}</p>
+      <h1>${esc(d.name)}</h1>
+      ${t(d.bio) ? `<p class="lead">${esc(t(d.bio))}</p>` : ""}
+      <div class="dfacts">
+        ${sched ? `<span>${icon("calendar-days")}<span><small>${esc(u.schedule)}</small>${esc(sched)}</span></span>` : ""}
+        ${langs ? `<span>${icon("languages")}<span><small>${esc(u.languages)}</small>${esc(langs)}</span></span>` : ""}
+      </div>
+      <div class="hero-btns"><a class="btn" href="#contact">${icon("calendar-check")}${esc(u.bookWith)} ${esc(d.name)}</a>
+      ${D.contact.phone ? `<a class="btn btn-ghost" href="${telHref(D.contact.phone)}">${icon("phone")}${esc(D.contact.phone)}</a>` : ""}</div>
+    </div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap dgrid">
+  <div class="prose">${t(d.about) || t(d.bio) ? `<h2>${esc(u.aboutDoc)}</h2>${C.paras(t(d.about) || t(d.bio))}` : ""}</div>
+  <aside class="dside">
+    ${(d.expertise || []).length ? `<div class="dbox"><h3>${esc(u.expertise)}</h3><ul class="doc-list">${d.expertise.map((i) => `<li>${icon("check")}${esc(t(i))}</li>`).join("")}</ul></div>` : ""}
+    ${(d.items || []).length ? `<div class="dbox"><h3>${esc(u.diplomas)}</h3><ul class="doc-list">${d.items.map((i) => `<li>${icon("graduation-cap")}${esc(t(i))}</li>`).join("")}</ul></div>` : ""}
+  </aside>
+</div></section>
+${dp.length ? `<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>${esc(u.postsBy)} ${esc(d.name)}</h2></div><div class="posts">${dp.slice(0, 6).map(postCard).join("")}</div></div></section>` : ""}`;
+  }
+
   function sections() {
     return (D.sections || [])
-      .filter((s) => !s.hidden && R[s.type])
+      .filter((s) => !s.hidden && R[s.type] && (s.type !== "news" || posts().length))
       .map((s, i) => `<section class="sec sec-${s.type} ${i % 2 ? "alt" : ""}" id="${esc(s.id)}"><div class="wrap">${R[s.type](s)}</div></section>`)
       .join("");
   }
 
   /* ---------- Contact ---------- */
-  function contact() {
+  function contact(docId) {
     const c = D.contact;
     const b = D.booking || {};
     const today = new Date().getDay();
@@ -297,7 +464,7 @@
       <h3>${esc(u.book)}</h3>
       <div class="frow"><label>${esc(u.fName)}<input name="name" required autocomplete="name"></label>
       <label>${esc(u.fPhone)}<input name="phone" type="tel" required autocomplete="tel"></label></div>
-      ${docs.length > 1 ? `<label>${esc(u.fDoctor)}<select name="doctor"><option>${esc(u.fAny)}</option>${docs.map((d) => `<option>${esc(d.name)} — ${esc(t(d.role))}</option>`).join("")}</select></label>` : ""}
+      ${docs.length > 1 ? `<label>${esc(u.fDoctor)}<select name="doctor"><option>${esc(u.fAny)}</option>${docs.map((d) => `<option${docId && d.id === docId ? " selected" : ""}>${esc(d.name)} — ${esc(t(d.role))}</option>`).join("")}</select></label>` : ""}
       <div class="frow">${reasons.length ? `<label>${esc(u.fReason)}<select name="reason">${reasons.map((r) => `<option>${esc(r)}</option>`).join("")}<option>${esc(u.fOther)}</option></select></label>` : ""}
       <label>${esc(u.fDate)}<input name="date" type="date"></label></div>
       <label>${esc(u.fMsg)}<textarea name="msg" rows="3"></textarea></label>
@@ -404,8 +571,18 @@ ${waNum() ? `<a class="fab" target="_blank" rel="noopener" href="https://wa.me/$
   function render() {
     L = C.lang = C.getLang();
     u = UI[L];
+    route();
     applyTheme();
-    document.getElementById("app").innerHTML = demoBar() + header() + "<main>" + hero() + sections() + contact() + "</main>" + footer();
+    let main;
+    if (PAGE === "news") main = newsPage() + contact();
+    else if (PAGE === "post") main = postPage() + contact();
+    else if (PAGE === "doctor") main = doctorPage() + contact(PARAM);
+    else main = hero() + sections() + contact();
+    document.body.dataset.page = PAGE;
+    if (PAGE === "post") { const p = posts().find((x) => x.id === PARAM); if (p) document.title = t(p.title) + " — " + t(D.cabinet.name); }
+    if (PAGE === "news") document.title = u.news + " — " + t(D.cabinet.name);
+    if (PAGE === "doctor") { const d = doctorById(PARAM); if (d) document.title = d.name + " — " + t(d.role) + " — " + t(D.cabinet.name); }
+    document.getElementById("app").innerHTML = demoBar() + header() + "<main>" + main + "</main>" + footer();
     C.refreshIcons();
     bind();
   }

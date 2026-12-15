@@ -14,7 +14,13 @@ demos/<specialty>/      One demo: content.json + index.html + admin/
 tools/build-demos.mjs   Regenerates the demos (node tools/build-demos.mjs)
 ```
 
-All of a cabinet's content lives in **one `content.json` file**: texts in FR and EN, doctors, sections, hours and contact details.
+All of a cabinet's content lives in **one `content.json` file**: texts in FR and EN, doctors, sections, news posts, hours and contact details.
+
+Pages (same `index.html`, chosen by the URL):
+- `./` home page
+- `./?actualites` news list (`./?actualites=congres` filters by type)
+- `./?article=<id>` one news post
+- `./?medecin=<id>` a doctor's own page (group practices)
 
 ## Preview on your computer
 

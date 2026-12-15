@@ -3,7 +3,8 @@
     "theme": "elegance",
     "primary": "#1f4d45",
     "accent": "#d9b48f",
-    "icon": "sparkles"
+    "icon": "sparkles",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme de lasers en dermatologie",
           "en": "Diploma in dermatological lasers"
         }
-      ]
+      ],
+      "id": "dr-yasmine-chebbi"
     }
   ],
   "sections": [
@@ -169,6 +171,14 @@
       ]
     },
     {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
+    },
+    {
       "id": "faq",
       "type": "faq",
       "title": {
@@ -270,5 +280,52 @@
     "whatsapp": true,
     "medtn": "",
     "dabadoc": "https://www.dabadoc.com/tn/"
-  }
+  },
+  "posts": [
+    {
+      "id": "journee-melanome",
+      "type": "seminaire",
+      "date": "2026-05-25",
+      "place": {
+        "fr": "La Marsa",
+        "en": "La Marsa"
+      },
+      "title": {
+        "fr": "Journée de dépistage des grains de beauté",
+        "en": "Mole screening day"
+      },
+      "excerpt": {
+        "fr": "Une matinée de dépistage et de conseils de photoprotection.",
+        "en": "A morning of screening and sun protection advice."
+      },
+      "body": {
+        "fr": "Avant l'été, le cabinet a consacré une matinée au dépistage des grains de beauté et à la prévention solaire.",
+        "en": "Before summer, the practice held a morning dedicated to mole screening and sun prevention."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "publication-acne",
+      "type": "publication",
+      "date": "2026-01-30",
+      "place": "",
+      "title": {
+        "fr": "Article publié sur l'acné de l'adulte",
+        "en": "Article published on adult acne"
+      },
+      "excerpt": {
+        "fr": "Co-autrice d'un article dans une revue médicale tunisienne.",
+        "en": "Co-author of an article in a Tunisian medical journal."
+      },
+      "body": {
+        "fr": "Le Dr. Chebbi est co-autrice d'une étude sur l'acné de la femme adulte, publiée dans une revue médicale tunisienne.",
+        "en": "Dr. Chebbi co-authored a study on adult female acne, published in a Tunisian medical journal."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

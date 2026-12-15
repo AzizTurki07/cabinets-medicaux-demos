@@ -3,7 +3,8 @@
     "theme": "clinique",
     "primary": "#0e7c86",
     "accent": "#f4a261",
-    "icon": "smile"
+    "icon": "smile",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Formation continue en orthodontie invisible",
           "en": "Continuing education in clear aligners"
         }
-      ]
+      ],
+      "id": "dr-ines-gharbi"
     }
   ],
   "sections": [
@@ -236,6 +238,14 @@
       ]
     },
     {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
+    },
+    {
       "id": "faq",
       "type": "faq",
       "title": {
@@ -342,5 +352,76 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "congres-implantologie-2026",
+      "type": "congres",
+      "date": "2026-10-18",
+      "place": {
+        "fr": "Hammamet",
+        "en": "Hammamet"
+      },
+      "title": {
+        "fr": "Participation au congrès national d'implantologie",
+        "en": "Attending the national implantology conference"
+      },
+      "excerpt": {
+        "fr": "Deux jours d'échanges sur les nouvelles techniques de pose d'implants.",
+        "en": "Two days of discussions on new implant techniques."
+      },
+      "body": {
+        "fr": "Le Dr. Gharbi a participé au congrès national d'implantologie orale à Hammamet.\n\nAu programme : chirurgie guidée par ordinateur, implants à mise en charge immédiate et prise en charge des patients diabétiques.",
+        "en": "Dr. Gharbi attended the national oral implantology conference in Hammamet.\n\nTopics included computer-guided surgery, immediate-load implants and care for diabetic patients."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "nouvelle-radio-3d",
+      "type": "cabinet",
+      "date": "2026-06-02",
+      "place": "",
+      "title": {
+        "fr": "Le cabinet s'équipe d'une radiographie 3D",
+        "en": "The practice now offers 3D X-rays"
+      },
+      "excerpt": {
+        "fr": "Les examens cone beam sont désormais réalisés sur place.",
+        "en": "Cone beam scans are now performed on site."
+      },
+      "body": {
+        "fr": "Le cabinet dispose désormais d'un appareil de radiographie 3D (cone beam). Il permet de préparer les implants avec plus de précision, sans vous déplacer dans un centre de radiologie.",
+        "en": "The practice now has a 3D (cone beam) X-ray unit. It helps plan implants more precisely, without a trip to a radiology centre."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "formation-aligneurs",
+      "type": "formation",
+      "date": "2026-02-14",
+      "place": {
+        "fr": "Paris",
+        "en": "Paris"
+      },
+      "title": {
+        "fr": "Formation continue en orthodontie invisible",
+        "en": "Continuing education in clear aligners"
+      },
+      "excerpt": {
+        "fr": "Une formation de trois jours sur les aligneurs transparents.",
+        "en": "A three-day course on clear aligners."
+      },
+      "body": {
+        "fr": "Le Dr. Gharbi a suivi une formation certifiante en orthodontie par aligneurs transparents. Ce traitement est désormais proposé aux adultes et adolescents du cabinet.",
+        "en": "Dr. Gharbi completed a certified course in clear aligner orthodontics. This treatment is now available to adult and teenage patients."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

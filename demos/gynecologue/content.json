@@ -3,7 +3,8 @@
     "theme": "elegance",
     "primary": "#4a1f3d",
     "accent": "#d4af7a",
-    "icon": "flower-2"
+    "icon": "flower-2",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme de colposcopie",
           "en": "Diploma in colposcopy"
         }
-      ]
+      ],
+      "id": "dr-sonia-trabelsi"
     }
   ],
   "sections": [
@@ -147,6 +149,14 @@
       "text": {
         "fr": "Chaque consultation se déroule dans le respect de votre intimité et de votre rythme. Vous pouvez venir accompagnée de la personne de votre choix.\n\nLes résultats d'examens vous sont expliqués et remis lors d'une consultation dédiée.",
         "en": "Every consultation respects your privacy and your pace. You are welcome to bring someone with you.\n\nTest results are explained and given to you during a dedicated consultation."
+      }
+    },
+    {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
       }
     },
     {
@@ -252,5 +262,52 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": "https://www.dabadoc.com/tn/"
-  }
+  },
+  "posts": [
+    {
+      "id": "octobre-rose-2026",
+      "type": "cabinet",
+      "date": "2026-10-03",
+      "place": "",
+      "title": {
+        "fr": "Octobre rose : dépistage du cancer du sein",
+        "en": "Pink October: breast cancer screening"
+      },
+      "excerpt": {
+        "fr": "Pensez à votre dépistage. Parlez-en lors de votre consultation.",
+        "en": "Remember your screening. Ask about it at your consultation."
+      },
+      "body": {
+        "fr": "À l'occasion d'Octobre rose, rappelons que l'examen clinique des seins et la mammographie, selon votre âge et vos antécédents, permettent un diagnostic précoce.",
+        "en": "For Pink October, a reminder that clinical breast examination and mammography, depending on your age and history, allow early diagnosis."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "diplome-echographie",
+      "type": "formation",
+      "date": "2026-03-20",
+      "place": {
+        "fr": "Tunis",
+        "en": "Tunis"
+      },
+      "title": {
+        "fr": "Diplôme d'échographie fœtale avancée",
+        "en": "Advanced fetal ultrasound diploma"
+      },
+      "excerpt": {
+        "fr": "Le Dr. Trabelsi a obtenu un diplôme universitaire d'échographie fœtale.",
+        "en": "Dr. Trabelsi earned a university diploma in fetal ultrasound."
+      },
+      "body": {
+        "fr": "Ce diplôme porte sur l'échographie morphologique du deuxième trimestre. Ces examens sont désormais réalisés au cabinet.",
+        "en": "The diploma covers second-trimester anomaly scans. These scans are now performed at the practice."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

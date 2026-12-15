@@ -746,6 +746,205 @@ const demos = [
   },
 ];
 
+/* ---------- News posts (fictional) ---------- */
+const P = (id, type, date, place, tf, te, ef, ee, bf, be, doctor = "") => ({
+  id, type, date, place: place ? b(place, place) : "", title: b(tf, te), excerpt: b(ef, ee), body: b(bf, be), image: "", link: "", doctor,
+});
+const POSTS = {
+  dentiste: [
+    P("congres-implantologie-2026", "congres", "2026-10-18", "Hammamet",
+      "Participation au congrès national d'implantologie", "Attending the national implantology conference",
+      "Deux jours d'échanges sur les nouvelles techniques de pose d'implants.", "Two days of discussions on new implant techniques.",
+      "Le Dr. Gharbi a participé au congrès national d'implantologie orale à Hammamet.\n\nAu programme : chirurgie guidée par ordinateur, implants à mise en charge immédiate et prise en charge des patients diabétiques.",
+      "Dr. Gharbi attended the national oral implantology conference in Hammamet.\n\nTopics included computer-guided surgery, immediate-load implants and care for diabetic patients."),
+    P("nouvelle-radio-3d", "cabinet", "2026-06-02", "",
+      "Le cabinet s'équipe d'une radiographie 3D", "The practice now offers 3D X-rays",
+      "Les examens cone beam sont désormais réalisés sur place.", "Cone beam scans are now performed on site.",
+      "Le cabinet dispose désormais d'un appareil de radiographie 3D (cone beam). Il permet de préparer les implants avec plus de précision, sans vous déplacer dans un centre de radiologie.",
+      "The practice now has a 3D (cone beam) X-ray unit. It helps plan implants more precisely, without a trip to a radiology centre."),
+    P("formation-aligneurs", "formation", "2026-02-14", "Paris",
+      "Formation continue en orthodontie invisible", "Continuing education in clear aligners",
+      "Une formation de trois jours sur les aligneurs transparents.", "A three-day course on clear aligners.",
+      "Le Dr. Gharbi a suivi une formation certifiante en orthodontie par aligneurs transparents. Ce traitement est désormais proposé aux adultes et adolescents du cabinet.",
+      "Dr. Gharbi completed a certified course in clear aligner orthodontics. This treatment is now available to adult and teenage patients."),
+  ],
+  generaliste: [
+    P("journees-medecine-generale", "seminaire", "2026-11-08", "Sousse",
+      "Intervention aux journées de médecine générale de Sousse", "Talk at the Sousse general practice days",
+      "Le Dr. Ben Salah a présenté le suivi du diabète en médecine de ville.", "Dr. Ben Salah spoke on diabetes follow-up in community practice.",
+      "Lors des journées de médecine générale de Sousse, le Dr. Ben Salah a animé un atelier sur le suivi du patient diabétique de type 2 au cabinet : dépistage des complications, éducation et coordination avec les spécialistes.",
+      "At the Sousse general practice days, Dr. Ben Salah led a workshop on following type 2 diabetic patients in practice: screening for complications, patient education and coordination with specialists."),
+    P("campagne-grippe-2026", "cabinet", "2026-10-01", "",
+      "Vaccination contre la grippe : c'est le moment", "Flu vaccination: now is the time",
+      "Le vaccin antigrippal est disponible au cabinet.", "The flu vaccine is available at the practice.",
+      "La vaccination est particulièrement recommandée aux personnes de plus de 65 ans, aux femmes enceintes et aux personnes atteintes de maladies chroniques. Présentez-vous aux heures de consultation, avec ou sans rendez-vous.",
+      "Vaccination is especially recommended for people over 65, pregnant women and people with chronic conditions. Come during consultation hours, with or without an appointment."),
+  ],
+  pediatre: [
+    P("congres-pediatrie-2026", "congres", "2026-11-22", "Tunis",
+      "Congrès maghrébin de pédiatrie", "Maghreb paediatrics conference",
+      "Retour sur les nouvelles recommandations en vaccination.", "Key points from the new vaccination guidelines.",
+      "Le Dr. Mansour a assisté au congrès maghrébin de pédiatrie. Les sessions ont porté sur l'actualisation du calendrier vaccinal, l'allergie alimentaire du nourrisson et le sommeil de l'enfant.",
+      "Dr. Mansour attended the Maghreb paediatrics conference. Sessions covered the updated vaccination schedule, food allergy in infants and children's sleep."),
+    P("atelier-allaitement", "seminaire", "2026-05-09", "Ariana",
+      "Atelier allaitement pour les jeunes parents", "Breastfeeding workshop for new parents",
+      "Un atelier gratuit et ouvert à tous, au cabinet.", "A free workshop open to all, at the practice.",
+      "Le cabinet a organisé un atelier d'information sur l'allaitement : positions, rythme des tétées et reprise du travail. Une prochaine session est prévue au printemps.",
+      "The practice held an information workshop on breastfeeding: positions, feeding rhythm and returning to work. Another session is planned for spring."),
+  ],
+  gynecologue: [
+    P("octobre-rose-2026", "cabinet", "2026-10-03", "",
+      "Octobre rose : dépistage du cancer du sein", "Pink October: breast cancer screening",
+      "Pensez à votre dépistage. Parlez-en lors de votre consultation.", "Remember your screening. Ask about it at your consultation.",
+      "À l'occasion d'Octobre rose, rappelons que l'examen clinique des seins et la mammographie, selon votre âge et vos antécédents, permettent un diagnostic précoce.",
+      "For Pink October, a reminder that clinical breast examination and mammography, depending on your age and history, allow early diagnosis."),
+    P("diplome-echographie", "formation", "2026-03-20", "Tunis",
+      "Diplôme d'échographie fœtale avancée", "Advanced fetal ultrasound diploma",
+      "Le Dr. Trabelsi a obtenu un diplôme universitaire d'échographie fœtale.", "Dr. Trabelsi earned a university diploma in fetal ultrasound.",
+      "Ce diplôme porte sur l'échographie morphologique du deuxième trimestre. Ces examens sont désormais réalisés au cabinet.",
+      "The diploma covers second-trimester anomaly scans. These scans are now performed at the practice."),
+  ],
+  dermatologue: [
+    P("journee-melanome", "seminaire", "2026-05-25", "La Marsa",
+      "Journée de dépistage des grains de beauté", "Mole screening day",
+      "Une matinée de dépistage et de conseils de photoprotection.", "A morning of screening and sun protection advice.",
+      "Avant l'été, le cabinet a consacré une matinée au dépistage des grains de beauté et à la prévention solaire.",
+      "Before summer, the practice held a morning dedicated to mole screening and sun prevention."),
+    P("publication-acne", "publication", "2026-01-30", "",
+      "Article publié sur l'acné de l'adulte", "Article published on adult acne",
+      "Co-autrice d'un article dans une revue médicale tunisienne.", "Co-author of an article in a Tunisian medical journal.",
+      "Le Dr. Chebbi est co-autrice d'une étude sur l'acné de la femme adulte, publiée dans une revue médicale tunisienne.",
+      "Dr. Chebbi co-authored a study on adult female acne, published in a Tunisian medical journal."),
+  ],
+  ophtalmologue: [
+    P("congres-ophtalmo-sfax", "congres", "2026-09-27", "Sfax",
+      "Congrès d'ophtalmologie de Sfax", "Sfax ophthalmology conference",
+      "Nouveautés sur la chirurgie de la cataracte et le glaucome.", "Updates on cataract surgery and glaucoma.",
+      "Le Dr. Kammoun a participé au congrès régional d'ophtalmologie de Sfax, consacré cette année aux implants multifocaux et au traitement du glaucome.",
+      "Dr. Kammoun attended the regional ophthalmology conference in Sfax, which this year focused on multifocal lenses and glaucoma treatment."),
+    P("depistage-diabete", "cabinet", "2026-11-14", "",
+      "Journée mondiale du diabète : contrôlez vos yeux", "World Diabetes Day: get your eyes checked",
+      "Un fond d'œil par an est recommandé aux patients diabétiques.", "An annual eye exam is recommended for diabetic patients.",
+      "La rétinopathie diabétique ne donne souvent aucun symptôme au début. Un examen annuel permet de la détecter tôt.",
+      "Diabetic retinopathy often has no early symptoms. A yearly exam helps detect it early."),
+  ],
+  cardiologue: [
+    P("congres-cardio-2026", "congres", "2026-04-17", "Tunis",
+      "Congrès national de cardiologie", "National cardiology conference",
+      "Les nouveautés dans la prise en charge de l'hypertension.", "Updates on high blood pressure management.",
+      "Le Dr. Jaziri a participé au congrès national de cardiologie. Parmi les thèmes : les nouvelles cibles tensionnelles et l'insuffisance cardiaque.",
+      "Dr. Jaziri attended the national cardiology conference. Topics included new blood pressure targets and heart failure."),
+    P("holter-tensionnel", "cabinet", "2026-08-30", "",
+      "Nouveau : Holter tensionnel au cabinet", "New: ambulatory BP monitoring at the practice",
+      "La mesure de la tension sur 24 heures est désormais proposée.", "24-hour blood pressure monitoring is now available.",
+      "Le cabinet propose désormais le Holter tensionnel (MAPA). L'appareil est posé le matin et rendu le lendemain.",
+      "The practice now offers ambulatory blood pressure monitoring. The device is fitted in the morning and returned the next day."),
+  ],
+  kinesitherapeute: [
+    P("formation-therapie-manuelle", "formation", "2026-06-20", "Sousse",
+      "Formation en thérapie manuelle du rachis", "Training in spinal manual therapy",
+      "Une formation de perfectionnement sur les douleurs du dos.", "Advanced training on back pain.",
+      "Amine Zouari a suivi une formation de perfectionnement en thérapie manuelle du rachis cervical et lombaire.",
+      "Amine Zouari completed advanced training in manual therapy for the neck and lower back."),
+    P("club-football", "cabinet", "2026-09-05", "Monastir",
+      "Suivi d'un club de football local", "Working with a local football club",
+      "Le cabinet accompagne la saison d'un club de jeunes.", "The practice supports a youth club for the season.",
+      "Pour la saison, le cabinet assure le suivi kinésithérapique d'un club de football de jeunes de Monastir : prévention des blessures et reprise après entorse.",
+      "This season the practice provides physiotherapy for a Monastir youth football club: injury prevention and return to play after sprains."),
+  ],
+  psychiatre: [
+    P("journee-sante-mentale", "seminaire", "2026-10-10", "Bizerte",
+      "Journée mondiale de la santé mentale", "World Mental Health Day",
+      "Une conférence grand public sur le stress au travail.", "A public talk on workplace stress.",
+      "Le Dr. Haddad est intervenue lors d'une conférence ouverte au public sur le stress et l'épuisement professionnel, à Bizerte.",
+      "Dr. Haddad spoke at a public talk on stress and burnout in Bizerte."),
+    P("formation-tcc", "formation", "2026-03-07", "Tunis",
+      "Formation en thérapie des troubles du sommeil", "Training in insomnia therapy",
+      "Une approche sans médicament de l'insomnie.", "A drug-free approach to insomnia.",
+      "Le Dr. Haddad a complété une formation en thérapie cognitivo-comportementale de l'insomnie, désormais proposée en consultation.",
+      "Dr. Haddad completed training in cognitive behavioural therapy for insomnia, now offered in consultation."),
+  ],
+  "centre-medical": [
+    P("ouverture-radiologie", "cabinet", "2026-11-25", "",
+      "Le service de radiologie s'agrandit", "The radiology department is expanding",
+      "Une nouvelle salle d'échographie ouvre au premier étage.", "A new ultrasound room opens on the first floor.",
+      "Pour réduire les délais, le centre ouvre une deuxième salle d'échographie. Les rendez-vous de radiologie sont désormais possibles le samedi matin.",
+      "To reduce waiting times, the centre is opening a second ultrasound room. Radiology appointments are now available on Saturday mornings.", "dr-salma-khelifi"),
+    P("congres-cardio-ferchichi", "congres", "2026-10-24", "Hammamet",
+      "Le Dr. Ferchichi au congrès de cardiologie", "Dr. Ferchichi at the cardiology conference",
+      "Présentation d'un poster sur la réadaptation cardiaque.", "Poster presentation on cardiac rehabilitation.",
+      "Le Dr. Walid Ferchichi a présenté un poster sur la réadaptation cardiaque après infarctus lors du congrès national de cardiologie.",
+      "Dr. Walid Ferchichi presented a poster on cardiac rehabilitation after heart attack at the national cardiology conference.", "dr-walid-ferchichi"),
+    P("vaccination-enfants", "seminaire", "2026-09-12", "Tunis",
+      "Rencontre parents : la rentrée et les vaccins", "Parents' meeting: back to school and vaccines",
+      "Le Dr. Bouaziz a répondu aux questions des parents.", "Dr. Bouaziz answered parents' questions.",
+      "À la rentrée, le Dr. Amel Bouaziz a animé une rencontre avec les parents sur le calendrier vaccinal et les certificats scolaires.",
+      "At the start of the school year, Dr. Amel Bouaziz held a meeting with parents on the vaccination schedule and school certificates.", "dr-amel-bouaziz"),
+    P("publication-saidi", "publication", "2026-06-15", "",
+      "Publication sur le diabète gestationnel", "Publication on gestational diabetes",
+      "Le Dr. Saidi co-signe une étude tunisienne.", "Dr. Saidi co-authors a Tunisian study.",
+      "Le Dr. Nour Saidi est co-autrice d'une étude sur le dépistage du diabète gestationnel, publiée dans une revue médicale tunisienne.",
+      "Dr. Nour Saidi co-authored a study on gestational diabetes screening, published in a Tunisian medical journal.", "dr-nour-saidi"),
+    P("formation-echo-mejri", "formation", "2026-04-05", "Sousse",
+      "Formation en échographie pour le Dr. Mejri", "Ultrasound training for Dr. Mejri",
+      "L'échographie de premier recours arrive en médecine générale.", "Point-of-care ultrasound comes to general practice.",
+      "Le Dr. Hichem Mejri a suivi une formation en échographie de premier recours, utile pour orienter plus vite certains diagnostics.",
+      "Dr. Hichem Mejri completed training in point-of-care ultrasound, which helps guide some diagnoses faster.", "dr-hichem-mejri"),
+  ],
+};
+
+/* Extra profile details for the group practice's doctor pages */
+const PROFILES = {
+  "dr-hichem-mejri": {
+    about: b("Le Dr. Mejri exerce la médecine générale depuis 2008. Il assure le suivi des familles du quartier et coordonne les soins avec les spécialistes du centre.\n\nIl porte une attention particulière à la prévention et à l'éducation des patients atteints de maladies chroniques.",
+      "Dr. Mejri has practised general medicine since 2008. He cares for local families and coordinates care with the centre's specialists.\n\nHe focuses on prevention and education for patients with chronic conditions."),
+    expertise: [b("Diabète et hypertension", "Diabetes and high blood pressure"), b("Médecine du sport", "Sports medicine"), b("Échographie de premier recours", "Point-of-care ultrasound")],
+    schedule: b("Du lundi au vendredi, journée continue", "Monday to Friday, all day"),
+    languages: b("Arabe, français, anglais", "Arabic, French, English"),
+  },
+  "dr-amel-bouaziz": {
+    about: b("Pédiatre formée à l'hôpital d'enfants Béchir Hamza de Tunis, le Dr. Bouaziz suit les enfants de la naissance à l'adolescence.",
+      "Trained at Béchir Hamza Children's Hospital in Tunis, Dr. Bouaziz cares for children from birth to adolescence."),
+    expertise: [b("Suivi du nourrisson", "Baby check-ups"), b("Vaccinations", "Vaccinations"), b("Asthme de l'enfant", "Childhood asthma")],
+    schedule: b("Lundi, mardi, jeudi et samedi matin", "Monday, Tuesday, Thursday and Saturday morning"),
+    languages: b("Arabe, français", "Arabic, French"),
+  },
+  "dr-nour-saidi": {
+    about: b("Le Dr. Saidi accompagne les femmes pour leur suivi gynécologique et leur grossesse. Les échographies obstétricales sont réalisées au centre.",
+      "Dr. Saidi supports women with gynaecological care and pregnancy follow-up. Obstetric ultrasounds are performed at the centre."),
+    expertise: [b("Suivi de grossesse", "Pregnancy care"), b("Échographie obstétricale", "Obstetric ultrasound"), b("Contraception", "Contraception")],
+    schedule: b("Mardi, mercredi et vendredi", "Tuesday, Wednesday and Friday"),
+    languages: b("Arabe, français, anglais", "Arabic, French, English"),
+  },
+  "dr-walid-ferchichi": {
+    about: b("Cardiologue, le Dr. Ferchichi réalise au centre les électrocardiogrammes, échographies cardiaques et épreuves d'effort.",
+      "Cardiologist Dr. Ferchichi performs ECGs, echocardiograms and stress tests at the centre."),
+    expertise: [b("Hypertension artérielle", "High blood pressure"), b("Échocardiographie", "Echocardiography"), b("Réadaptation cardiaque", "Cardiac rehabilitation")],
+    schedule: b("Lundi, mercredi et jeudi", "Monday, Wednesday and Thursday"),
+    languages: b("Arabe, français", "Arabic, French"),
+  },
+  "dr-salma-khelifi": {
+    about: b("Radiologue, le Dr. Khelifi dirige le service d'imagerie du centre : radiographie, échographie et mammographie, avec des comptes rendus remis rapidement.",
+      "Radiologist Dr. Khelifi runs the centre's imaging department: X-ray, ultrasound and mammography, with quick reports."),
+    expertise: [b("Mammographie", "Mammography"), b("Échographie", "Ultrasound"), b("Radiographie", "X-ray")],
+    schedule: b("Du lundi au samedi matin", "Monday to Saturday morning"),
+    languages: b("Arabe, français", "Arabic, French"),
+  },
+};
+
+const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+for (const d of demos) {
+  d.meta.blog = true;
+  d.doctors.forEach((doc) => {
+    doc.id = slugify(doc.name);
+    Object.assign(doc, PROFILES[doc.id] || {});
+  });
+  d.posts = POSTS[d.slug] || [];
+  const news = { id: "actualites", type: "news", title: b("Dernières actualités", "Latest news") };
+  const faqIdx = d.sections.findIndex((s) => s.type === "faq");
+  d.sections.splice(faqIdx < 0 ? d.sections.length : faqIdx, 0, news);
+}
+
 const shell = (slug, title, admin) => `<!DOCTYPE html>
 <html lang="fr">
 <head>

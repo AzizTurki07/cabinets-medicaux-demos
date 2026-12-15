@@ -3,7 +3,8 @@
     "theme": "chaleur",
     "primary": "#a31d36",
     "accent": "#f2a65a",
-    "icon": "heart-pulse"
+    "icon": "heart-pulse",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Diplôme de rythmologie",
           "en": "Diploma in cardiac rhythm disorders"
         }
-      ]
+      ],
+      "id": "dr-nabil-jaziri"
     }
   ],
   "sections": [
@@ -149,6 +151,14 @@
         "en": "The practice is on the ground floor and accessible to people with reduced mobility. Test reports are handed to you the same day."
       },
       "image": ""
+    },
+    {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
     },
     {
       "id": "faq",
@@ -257,5 +267,52 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "congres-cardio-2026",
+      "type": "congres",
+      "date": "2026-04-17",
+      "place": {
+        "fr": "Tunis",
+        "en": "Tunis"
+      },
+      "title": {
+        "fr": "Congrès national de cardiologie",
+        "en": "National cardiology conference"
+      },
+      "excerpt": {
+        "fr": "Les nouveautés dans la prise en charge de l'hypertension.",
+        "en": "Updates on high blood pressure management."
+      },
+      "body": {
+        "fr": "Le Dr. Jaziri a participé au congrès national de cardiologie. Parmi les thèmes : les nouvelles cibles tensionnelles et l'insuffisance cardiaque.",
+        "en": "Dr. Jaziri attended the national cardiology conference. Topics included new blood pressure targets and heart failure."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "holter-tensionnel",
+      "type": "cabinet",
+      "date": "2026-08-30",
+      "place": "",
+      "title": {
+        "fr": "Nouveau : Holter tensionnel au cabinet",
+        "en": "New: ambulatory BP monitoring at the practice"
+      },
+      "excerpt": {
+        "fr": "La mesure de la tension sur 24 heures est désormais proposée.",
+        "en": "24-hour blood pressure monitoring is now available."
+      },
+      "body": {
+        "fr": "Le cabinet propose désormais le Holter tensionnel (MAPA). L'appareil est posé le matin et rendu le lendemain.",
+        "en": "The practice now offers ambulatory blood pressure monitoring. The device is fitted in the morning and returned the next day."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }

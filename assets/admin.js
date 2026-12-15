@@ -18,12 +18,22 @@
     faq: { label: "Questions fréquentes", icon: "circle-help" },
     highlights: { label: "Infos pratiques", icon: "list-checks" },
     text: { label: "Texte libre", icon: "align-left" },
+    news: { label: "Dernières actualités", icon: "newspaper" },
   };
+  const POST_TYPES = [
+    ["congres", "Congrès"],
+    ["seminaire", "Séminaire"],
+    ["formation", "Formation"],
+    ["publication", "Publication"],
+    ["distinction", "Distinction"],
+    ["cabinet", "Vie du cabinet"],
+  ];
   const TABS = [
     ["cabinet", "Cabinet", "building-2"],
     ["look", "Apparence", "palette"],
     ["doctors", "Médecins", "users"],
     ["sections", "Sections & photos", "layout-list"],
+    ["news", "Actualités", "newspaper"],
     ["hours", "Horaires", "clock"],
     ["contact", "Contact & RDV", "phone"],
   ];
@@ -71,6 +81,10 @@
     return `<label class="f"><span>${esc(label)}</span><select data-p="${path}" data-bi="0">${opts
       .map(([k, l]) => `<option value="${esc(k)}" ${String(v) === String(k) ? "selected" : ""}>${esc(l)}</option>`)
       .join("")}</select></label>`;
+  }
+  function lines(path, label) {
+    return `<label class="f"><span>${esc(label)} <em class="lg">${EL.toUpperCase()}</em></span>
+      <textarea rows="3" data-lines="${path}">${esc((get(path) || []).map((x) => C.t(x, EL)).join("\n"))}</textarea></label>`;
   }
   function chk(path, label) {
     return `<label class="chk"><input type="checkbox" data-p="${path}" data-chk="1" ${get(path) ? "checked" : ""}><span>${esc(label)}</span></label>`;
@@ -125,9 +139,13 @@
           (d, i) => `<div class="item"><div class="item-h"><strong>${esc(d.name || "Nouveau médecin")}</strong>${listCtl("doctors", i, ds.length)}</div>
         <div class="doc-ed">${img(`doctors.${i}.photo`, "Photo", { round: true })}<div>
         <div class="grid2">${txt(`doctors.${i}.name`, "Nom", { bi: false, ph: "Dr. Prénom Nom" })}${txt(`doctors.${i}.role`, "Spécialité / titre")}</div>
-        ${txt(`doctors.${i}.bio`, "Présentation", { area: true, rows: 3 })}
-        <label class="f"><span>Formation & parcours (une ligne par élément) <em class="lg">${EL.toUpperCase()}</em></span>
-        <textarea rows="3" data-lines="doctors.${i}.items">${esc((d.items || []).map((x) => C.t(x, EL)).join("\n"))}</textarea></label>
+        ${txt(`doctors.${i}.bio`, "Présentation courte", { area: true, rows: 3 })}
+        ${lines(`doctors.${i}.items`, "Formation & parcours (une ligne par élément)")}
+        ${ds.length > 1 ? `<div class="subbox"><strong>${icon("id-card")}Page personnelle du médecin</strong>
+          ${txt(`doctors.${i}.about`, "Présentation détaillée", { area: true, rows: 5 })}
+          ${lines(`doctors.${i}.expertise`, "Domaines d'expertise (une ligne par élément)")}
+          <div class="grid2">${txt(`doctors.${i}.schedule`, "Jours de consultation", { ph: "Ex : lundi, mercredi et samedi matin" })}${txt(`doctors.${i}.languages`, "Langues parlées", { ph: "Ex : arabe, français, anglais" })}</div>
+          <a class="b2" href="../?medecin=${encodeURIComponent(d.id)}" target="_blank">${icon("external-link")}Voir la page</a></div>` : ""}
         </div></div></div>`
         )
         .join("")}
@@ -140,6 +158,36 @@
       <div class="addsec"><strong>Ajouter une section :</strong>${Object.entries(SECTION_TYPES)
         .map(([k, v]) => `<button class="b2" data-add-sec="${k}">${icon(v.icon)}${esc(v.label)}</button>`)
         .join("")}</div>`;
+    },
+    news() {
+      const ps = D.posts || [];
+      const multi = D.doctors.length > 1;
+      const order = ps.map((p, i) => i).sort((a, b) => String(ps[b].date).localeCompare(String(ps[a].date)));
+      return `<h2>Actualités</h2>
+      <p class="hint">Partagez vos congrès, séminaires, formations, publications et les nouvelles du cabinet. Elles apparaissent sur la page « Actualités »${multi ? " et sur la page du médecin concerné" : ""}.</p>
+      ${chk("meta.blog", "Afficher la page Actualités sur le site")}
+      <div class="demo-note warn">${icon("scale")}<span>Restez factuel : informez (participation à un congrès, nouvelle technique disponible, horaires d'été…) sans vous présenter comme « le meilleur » ni promettre de résultats. La publicité médicale est interdite.</span></div>
+      <button class="b1" data-add-post>${icon("plus")}Nouvelle actualité</button>
+      <div class="posts-ed">${order
+        .map((i) => {
+          const p = ps[i];
+          const pp = `posts.${i}`;
+          return `<div class="item ${p.hidden ? "is-hidden" : ""}"><div class="item-h"><span class="sec-tag">${icon("newspaper")}${esc((POST_TYPES.find((x) => x[0] === p.type) || ["", "Actualité"])[1])}</span>
+          <strong>${esc(C.t(p.title, EL) || "Nouvelle actualité")}</strong><small class="date">${esc(p.date || "")}</small>
+          <div class="ctl"><button class="ib" title="${p.hidden ? "Publier" : "Masquer"}" data-toggle-post="${i}">${icon(p.hidden ? "eye-off" : "eye")}</button>
+          <button class="ib danger" title="Supprimer" data-del="posts" data-i="${i}">${icon("trash-2")}</button></div></div>
+          <details ${openSecs.has(p.id) ? "open" : ""} data-sec-id="${esc(p.id)}"><summary>Modifier</summary><div class="sec-body">
+            <div class="grid3b">${sel(pp + ".type", "Type", POST_TYPES)}${txt(pp + ".date", "Date", { bi: false, type: "date" })}
+            ${multi ? sel(pp + ".doctor", "Médecin", [["", "— Tout le cabinet —"], ...D.doctors.map((d) => [d.id, d.name || "(sans nom)"])]) : ""}</div>
+            ${txt(pp + ".title", "Titre")}
+            ${txt(pp + ".place", "Lieu (facultatif)", { ph: "Ex : Hammamet" })}
+            ${txt(pp + ".excerpt", "Résumé (affiché sur la carte)", { area: true, rows: 2 })}
+            ${txt(pp + ".body", "Texte complet", { area: true, rows: 8 })}
+            <div class="grid2">${img(pp + ".image", "Photo")}${txt(pp + ".link", "Lien externe (facultatif)", { bi: false, ph: "https://…" })}</div>
+            <a class="b2" href="../?article=${encodeURIComponent(p.id)}" target="_blank">${icon("external-link")}Voir l'article</a>
+          </div></details></div>`;
+        })
+        .join("") || `<p class="hint">Aucune actualité pour le moment.</p>`}</div>`;
     },
     hours() {
       const rows = C.dayOrder
@@ -180,6 +228,7 @@
     if (s.type === "about" || s.type === "text") body += txt(p + ".text", "Texte", { area: true, rows: 6 });
     if (s.type === "about") body += img(p + ".image", "Photo");
     if (s.type === "team") body += `<p class="hint">Les fiches se modifient dans l'onglet « Médecins ».</p>`;
+    if (s.type === "news") body += `<p class="hint">Affiche les 3 dernières actualités. Elles se rédigent dans l'onglet « Actualités ».</p>`;
     if (s.type === "services" || s.type === "highlights")
       body += `<div class="subs">${(s.items || [])
         .map(
@@ -350,9 +399,17 @@
     }
     if (ds.toggleHide) { rememberOpen(); const s = D.sections[+ds.toggleHide]; s.hidden = !s.hidden; markDirty(); rerender(); return; }
     if (ds.addDoctor !== undefined) {
-      D.doctors.push({ name: "", role: { fr: "", en: "" }, bio: { fr: "", en: "" }, photo: "", items: [] });
+      D.doctors.push({ id: "medecin-" + C.uid(), name: "", role: { fr: "", en: "" }, bio: { fr: "", en: "" }, photo: "", items: [] });
       markDirty(); rerender(); return;
     }
+    if (ds.addPost !== undefined) {
+      rememberOpen();
+      const p = { id: "article-" + C.uid(), type: "congres", date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), title: { fr: "", en: "" }, excerpt: { fr: "", en: "" }, body: { fr: "", en: "" }, image: "", doctor: "" };
+      D.posts.push(p);
+      openSecs.add(p.id);
+      markDirty(); rerender(); return;
+    }
+    if (ds.togglePost) { rememberOpen(); const p = D.posts[+ds.togglePost]; p.hidden = !p.hidden; markDirty(); rerender(); return; }
     if (ds.addSec) {
       const s = { id: ds.addSec + "-" + C.uid(), type: ds.addSec, title: { fr: SECTION_TYPES[ds.addSec].label, en: "" } };
       if (ds.addSec === "services" || ds.addSec === "highlights") s.items = [{ icon: "check", title: { fr: "Nouvel élément" }, text: { fr: "" } }];
@@ -442,6 +499,10 @@
       D.hours = D.hours || [];
       for (let d = 0; d < 7; d++) if (!D.hours.find((h) => Number(h.d) === d)) D.hours.push({ d, closed: true });
       D.doctors = D.doctors || [];
+      D.doctors.forEach((d) => { if (!d.id) d.id = "medecin-" + C.uid(); });
+      D.posts = D.posts || [];
+      D.posts.forEach((p) => { if (!p.id) p.id = "article-" + C.uid(); });
+      if (D.meta && D.meta.blog === undefined) D.meta.blog = true;
       D.sections = D.sections || [];
       D.contact = D.contact || {};
       D.booking = D.booking || {};

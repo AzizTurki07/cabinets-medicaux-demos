@@ -3,7 +3,8 @@
     "theme": "doux",
     "primary": "#3b82f6",
     "accent": "#fb7185",
-    "icon": "baby"
+    "icon": "baby",
+    "blog": true
   },
   "cabinet": {
     "name": {
@@ -49,7 +50,8 @@
           "fr": "Consultante en allaitement",
           "en": "Breastfeeding consultant"
         }
-      ]
+      ],
+      "id": "dr-leila-mansour"
     }
   ],
   "sections": [
@@ -149,6 +151,14 @@
         "en": "Play corner, changing table and a separate waiting area for sick children: everything is set up for a calm visit.\n\nBabies under 3 months are seen first."
       },
       "image": ""
+    },
+    {
+      "id": "actualites",
+      "type": "news",
+      "title": {
+        "fr": "Dernières actualités",
+        "en": "Latest news"
+      }
     },
     {
       "id": "faq",
@@ -257,5 +267,55 @@
     "whatsapp": true,
     "medtn": "https://www.med.tn/",
     "dabadoc": ""
-  }
+  },
+  "posts": [
+    {
+      "id": "congres-pediatrie-2026",
+      "type": "congres",
+      "date": "2026-11-22",
+      "place": {
+        "fr": "Tunis",
+        "en": "Tunis"
+      },
+      "title": {
+        "fr": "Congrès maghrébin de pédiatrie",
+        "en": "Maghreb paediatrics conference"
+      },
+      "excerpt": {
+        "fr": "Retour sur les nouvelles recommandations en vaccination.",
+        "en": "Key points from the new vaccination guidelines."
+      },
+      "body": {
+        "fr": "Le Dr. Mansour a assisté au congrès maghrébin de pédiatrie. Les sessions ont porté sur l'actualisation du calendrier vaccinal, l'allergie alimentaire du nourrisson et le sommeil de l'enfant.",
+        "en": "Dr. Mansour attended the Maghreb paediatrics conference. Sessions covered the updated vaccination schedule, food allergy in infants and children's sleep."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    },
+    {
+      "id": "atelier-allaitement",
+      "type": "seminaire",
+      "date": "2026-05-09",
+      "place": {
+        "fr": "Ariana",
+        "en": "Ariana"
+      },
+      "title": {
+        "fr": "Atelier allaitement pour les jeunes parents",
+        "en": "Breastfeeding workshop for new parents"
+      },
+      "excerpt": {
+        "fr": "Un atelier gratuit et ouvert à tous, au cabinet.",
+        "en": "A free workshop open to all, at the practice."
+      },
+      "body": {
+        "fr": "Le cabinet a organisé un atelier d'information sur l'allaitement : positions, rythme des tétées et reprise du travail. Une prochaine session est prévue au printemps.",
+        "en": "The practice held an information workshop on breastfeeding: positions, feeding rhythm and returning to work. Another session is planned for spring."
+      },
+      "image": "",
+      "link": "",
+      "doctor": ""
+    }
+  ]
 }
