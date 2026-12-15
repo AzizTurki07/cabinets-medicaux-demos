@@ -71,6 +71,15 @@
   .offer li svg { color: #16a34a; margin-top: 4px; }
   .note { display: flex; gap: 12px; padding: 18px 20px; border-radius: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; max-width: 860px; margin-top: 28px; font-size: 0.93rem; }
   .note svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 960px; }
+  .cbox { display: flex; gap: 14px; align-items: center; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 700; word-break: break-word; transition: border-color 0.15s, transform 0.15s; }
+  .cbox:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .cbox svg { width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: #eff6ff; color: var(--p); }
+  .cbox small { display: block; color: var(--mut); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .cbox.wa { background: #25d366; border-color: #25d366; color: #fff; }
+  .cbox.wa small { color: rgba(255, 255, 255, 0.85); }
+  .cbox.wa svg { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .hcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
   footer { padding: 32px 0 48px; color: var(--mut); font-size: 0.85rem; }
 </style>
 </head>
@@ -86,6 +95,10 @@
       <li><i data-lucide="check"></i>Rendez-vous WhatsApp, Med.tn, Dabadoc</li>
       <li><i data-lucide="check"></i>Espace médecin inclus</li>
     </ul>
+    <div class="hcta">
+      <a class="btn" href="#contact"><i data-lucide="message-circle"></i>Me contacter</a>
+      <a class="btn ghost" href="https://wa.me/21694827584" target="_blank" rel="noopener"><i data-lucide="phone"></i>+216 94 827 584</a>
+    </div>
   </div>
 </header>
 
@@ -146,7 +159,19 @@
   </div>
 </section>
 
-<footer><div class="wrap">Cabinets, médecins et numéros de ces démos sont fictifs.</div></footer>
+<section class="alt" id="contact">
+  <div class="wrap">
+    <h2>Un site pour votre cabinet ?</h2>
+    <p class="sub">Contactez-moi pour en parler ou pour voir une démo adaptée à votre spécialité. Réponse rapide par WhatsApp.</p>
+    <div class="contact">
+      <a class="cbox wa" href="https://wa.me/21694827584?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20un%20site%20pour%20mon%20cabinet." target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span><small>WhatsApp</small>+216 94 827 584</span></a>
+      <a class="cbox" href="tel:+21694827584"><i data-lucide="phone"></i><span><small>Téléphone</small>+216 94 827 584</span></a>
+      <a class="cbox" href="mailto:mohamedazizturki74@gmail.com?subject=Site%20web%20pour%20mon%20cabinet"><i data-lucide="mail"></i><span><small>E-mail</small>mohamedazizturki74@gmail.com</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Les cabinets et médecins de ces démos sont fictifs. Contact : +216 94 827 584 · mohamedazizturki74@gmail.com</div></footer>
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>
