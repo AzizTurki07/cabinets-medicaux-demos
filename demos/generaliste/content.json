@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "theme": "chaleur",
+    "primary": "#b4532a",
+    "accent": "#e9b872",
+    "icon": "stethoscope"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Cabinet Dr. Karim Ben Salah",
+      "en": "Dr. Karim Ben Salah's Practice"
+    },
+    "specialty": {
+      "fr": "Médecine générale",
+      "en": "General practice"
+    },
+    "tagline": {
+      "fr": "Votre médecin de famille à Sousse",
+      "en": "Your family doctor in Sousse"
+    },
+    "intro": {
+      "fr": "Consultations pour adultes et enfants, suivi des maladies chroniques, certificats et vaccinations. Visites à domicile sur demande.",
+      "en": "Consultations for adults and children, chronic disease follow-up, certificates and vaccinations. Home visits on request."
+    },
+    "city": "Sousse"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Karim Ben Salah",
+      "role": {
+        "fr": "Médecin généraliste",
+        "en": "General practitioner"
+      },
+      "bio": {
+        "fr": "Médecin de famille installé à Sousse depuis 2009. Il assure le suivi de plusieurs générations de patients du quartier.",
+        "en": "Family doctor in Sousse since 2009, caring for several generations of patients in the neighbourhood."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Faculté de Médecine Ibn El Jazzar de Sousse",
+          "en": "Ibn El Jazzar Faculty of Medicine, Sousse"
+        },
+        {
+          "fr": "Diplôme de médecine du sport",
+          "en": "Diploma in sports medicine"
+        },
+        {
+          "fr": "Diplôme d'échographie générale",
+          "en": "Diploma in general ultrasound"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "consultations",
+      "type": "services",
+      "title": {
+        "fr": "Consultations",
+        "en": "Consultations"
+      },
+      "intro": {
+        "fr": "Une prise en charge globale, de la prévention au suivi.",
+        "en": "Comprehensive care, from prevention to follow-up."
+      },
+      "items": [
+        {
+          "icon": "stethoscope",
+          "title": {
+            "fr": "Consultation générale",
+            "en": "General consultation"
+          },
+          "text": {
+            "fr": "Adultes, enfants et personnes âgées.",
+            "en": "Adults, children and older people."
+          }
+        },
+        {
+          "icon": "heart-pulse",
+          "title": {
+            "fr": "Maladies chroniques",
+            "en": "Chronic conditions"
+          },
+          "text": {
+            "fr": "Suivi du diabète, de la tension et du cholestérol.",
+            "en": "Diabetes, blood pressure and cholesterol follow-up."
+          }
+        },
+        {
+          "icon": "syringe",
+          "title": {
+            "fr": "Vaccinations",
+            "en": "Vaccinations"
+          },
+          "text": {
+            "fr": "Calendrier vaccinal, vaccins de voyage et grippe.",
+            "en": "Routine schedule, travel and flu vaccines."
+          }
+        },
+        {
+          "icon": "clipboard-list",
+          "title": {
+            "fr": "Certificats médicaux",
+            "en": "Medical certificates"
+          },
+          "text": {
+            "fr": "Sport, aptitude, scolarité et permis de conduire.",
+            "en": "Sport, fitness for work, school and driving licence."
+          }
+        },
+        {
+          "icon": "monitor",
+          "title": {
+            "fr": "Échographie",
+            "en": "Ultrasound"
+          },
+          "text": {
+            "fr": "Échographie abdominale réalisée au cabinet.",
+            "en": "Abdominal ultrasound performed on site."
+          }
+        },
+        {
+          "icon": "house",
+          "title": {
+            "fr": "Visites à domicile",
+            "en": "Home visits"
+          },
+          "text": {
+            "fr": "Pour les patients qui ne peuvent pas se déplacer.",
+            "en": "For patients unable to travel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "medecin",
+      "type": "team",
+      "title": {
+        "fr": "Votre médecin",
+        "en": "Your doctor"
+      }
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        },
+        {
+          "q": {
+            "fr": "Faut-il prendre rendez-vous ?",
+            "en": "Do I need an appointment?"
+          },
+          "a": {
+            "fr": "Les consultations se font de préférence sur rendez-vous. Le matin, quelques créneaux restent libres pour les cas urgents.",
+            "en": "Consultations are preferably by appointment. A few morning slots stay free for urgent cases."
+          }
+        },
+        {
+          "q": {
+            "fr": "Faites-vous des visites à domicile ?",
+            "en": "Do you make home visits?"
+          },
+          "a": {
+            "fr": "Oui, à Sousse et ses environs, l'après-midi. Appelez le cabinet avant 12 h.",
+            "en": "Yes, in Sousse and nearby areas, in the afternoon. Call the practice before noon."
+          }
+        },
+        {
+          "q": {
+            "fr": "Que dois-je apporter à mon premier rendez-vous ?",
+            "en": "What should I bring to my first appointment?"
+          },
+          "a": {
+            "fr": "Votre carte d'identité, votre carnet CNAM ou attestation d'assurance, vos ordonnances en cours et vos derniers examens (analyses, radios).",
+            "en": "Your ID card, CNAM booklet or insurance certificate, current prescriptions and recent test results (lab work, X-rays)."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 2,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 3,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 4,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 5,
+      "o": "08:30",
+      "c": "12:30",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 6,
+      "o": "08:30",
+      "c": "13:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 73 000 202",
+    "whatsapp": "21600000000",
+    "email": "",
+    "address": {
+      "fr": "Avenue Léopold Senghor, Résidence El Yasmine, 4000 Sousse",
+      "en": "Avenue Léopold Senghor, El Yasmine residence, 4000 Sousse"
+    },
+    "mapQuery": "Avenue Léopold Senghor, Sousse",
+    "cnam": true,
+    "note": {
+      "fr": "Le vendredi, pause prolongée pour la prière.",
+      "en": "On Fridays, longer midday break for prayer."
+    }
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "",
+    "dabadoc": ""
+  }
+}

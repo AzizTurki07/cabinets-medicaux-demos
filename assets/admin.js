@@ -1,0 +1,453 @@
+/* Doctor admin panel: edit content.json with simple forms. */
+(function () {
+  const C = window.CAB;
+  const esc = C.esc;
+  const cfg = C.config();
+  let D = null; // working copy
+  let tab = "cabinet";
+  let EL = "fr"; // editing language
+  let dirty = false;
+  let password = "";
+  const app = document.getElementById("app");
+
+  const SECTION_TYPES = {
+    services: { label: "Soins / services", icon: "stethoscope" },
+    about: { label: "Présentation (texte + photo)", icon: "file-text" },
+    team: { label: "Médecin(s) / équipe", icon: "users" },
+    gallery: { label: "Galerie photos", icon: "images" },
+    faq: { label: "Questions fréquentes", icon: "circle-help" },
+    highlights: { label: "Infos pratiques", icon: "list-checks" },
+    text: { label: "Texte libre", icon: "align-left" },
+  };
+  const TABS = [
+    ["cabinet", "Cabinet", "building-2"],
+    ["look", "Apparence", "palette"],
+    ["doctors", "Médecins", "users"],
+    ["sections", "Sections & photos", "layout-list"],
+    ["hours", "Horaires", "clock"],
+    ["contact", "Contact & RDV", "phone"],
+  ];
+
+  /* ---------- path helpers ---------- */
+  function get(path) {
+    return path.split(".").reduce((o, k) => (o == null ? o : o[k]), D);
+  }
+  function set(path, val) {
+    const ks = path.split(".");
+    let o = D;
+    ks.slice(0, -1).forEach((k, i) => {
+      if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {};
+      o = o[k];
+    });
+    o[ks[ks.length - 1]] = val;
+    markDirty();
+  }
+  function markDirty() {
+    dirty = true;
+    const b = document.getElementById("saveBtn");
+    if (b) b.disabled = false;
+    const s = document.getElementById("saveState");
+    if (s) s.textContent = "Modifications non enregistrées";
+  }
+  const icon = (n) => `<i data-lucide="${n}"></i>`;
+
+  /* ---------- field builders ---------- */
+  function biVal(path) {
+    const v = get(path);
+    if (v == null) return "";
+    if (typeof v === "string") return EL === "fr" ? v : "";
+    return v[EL] || "";
+  }
+  function txt(path, label, o = {}) {
+    const bi = o.bi !== false;
+    const val = bi ? biVal(path) : get(path) || "";
+    const tag = o.area
+      ? `<textarea rows="${o.rows || 4}" data-p="${path}" data-bi="${bi ? 1 : 0}" placeholder="${esc(o.ph || "")}">${esc(val)}</textarea>`
+      : `<input type="${o.type || "text"}" value="${esc(val)}" data-p="${path}" data-bi="${bi ? 1 : 0}" placeholder="${esc(o.ph || "")}">`;
+    return `<label class="f"><span>${esc(label)}${bi ? ` <em class="lg">${EL.toUpperCase()}</em>` : ""}</span>${tag}${o.help ? `<small>${esc(o.help)}</small>` : ""}</label>`;
+  }
+  function sel(path, label, opts) {
+    const v = get(path);
+    return `<label class="f"><span>${esc(label)}</span><select data-p="${path}" data-bi="0">${opts
+      .map(([k, l]) => `<option value="${esc(k)}" ${String(v) === String(k) ? "selected" : ""}>${esc(l)}</option>`)
+      .join("")}</select></label>`;
+  }
+  function chk(path, label) {
+    return `<label class="chk"><input type="checkbox" data-p="${path}" data-chk="1" ${get(path) ? "checked" : ""}><span>${esc(label)}</span></label>`;
+  }
+  function color(path, label) {
+    const v = get(path) || "#000000";
+    return `<label class="f fcol"><span>${esc(label)}</span><span class="colrow"><input type="color" value="${esc(v)}" data-p="${path}" data-bi="0"><code>${esc(v)}</code></span></label>`;
+  }
+  function iconSel(path) {
+    return `<label class="f"><span>Icône</span><span class="icrow"><span class="icprev">${icon(get(path) || "circle")}</span><select data-p="${path}" data-bi="0" data-icon="1">${C.ICONS.map(
+      (n) => `<option ${get(path) === n ? "selected" : ""}>${n}</option>`
+    ).join("")}</select></span></label>`;
+  }
+  function img(path, label, o = {}) {
+    const v = get(path);
+    return `<div class="f"><span>${esc(label)}</span><div class="imgbox ${o.round ? "round" : ""}">
+      ${v ? `<img src="${esc(v)}" alt="">` : `<div class="noimg">${icon("image")}<small>Aucune photo</small></div>`}
+      <div class="imgact"><button class="b2" data-upload="${path}" ${o.logo ? 'data-logo="1"' : ""}>${icon("upload")}${v ? "Changer" : "Ajouter une photo"}</button>
+      ${v ? `<button class="b2 danger" data-clear="${path}">${icon("trash-2")}Retirer</button>` : ""}</div></div>${o.help ? `<small>${esc(o.help)}</small>` : ""}</div>`;
+  }
+  function listCtl(listPath, i, len) {
+    return `<div class="ctl">
+      <button class="ib" title="Monter" data-move="${listPath}" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""}>${icon("arrow-up")}</button>
+      <button class="ib" title="Descendre" data-move="${listPath}" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""}>${icon("arrow-down")}</button>
+      <button class="ib danger" title="Supprimer" data-del="${listPath}" data-i="${i}">${icon("trash-2")}</button></div>`;
+  }
+
+  /* ---------- panels ---------- */
+  const P = {
+    cabinet() {
+      return `<h2>Informations du cabinet</h2><p class="hint">Ce qui apparaît en haut du site et dans Google.</p>
+      <div class="grid2">${txt("cabinet.name", "Nom du cabinet")}${txt("cabinet.specialty", "Spécialité")}</div>
+      ${txt("cabinet.tagline", "Titre principal (accroche)", { help: "Une phrase courte et factuelle. Évitez les superlatifs (« le meilleur… ») : la publicité médicale est interdite." })}
+      ${txt("cabinet.intro", "Courte présentation", { area: true, rows: 3 })}
+      ${txt("cabinet.city", "Ville", { bi: false })}`;
+    },
+    look() {
+      return `<h2>Apparence</h2>
+      <div class="themes">${Object.entries(C.THEMES)
+        .map(([k, th]) => `<button class="theme ${D.meta.theme === k ? "on" : ""}" data-theme-pick="${k}"><span class="tsw t-${k}"></span><strong>${esc(th.label.split(" — ")[0])}</strong><small>${esc(th.label.split(" — ")[1])}</small></button>`)
+        .join("")}</div>
+      <div class="grid2">${color("meta.primary", "Couleur principale")}${color("meta.accent", "Couleur secondaire")}</div>
+      ${iconSel("meta.icon")}
+      <div class="grid2">${img("meta.heroImage", "Photo d'accueil (facultatif)", { help: "Remplace l'illustration en haut du site. Ex : photo du cabinet ou du médecin." })}
+      ${img("meta.logo", "Logo (facultatif)", { logo: true })}</div>`;
+    },
+    doctors() {
+      const ds = D.doctors || [];
+      return `<h2>Médecins</h2><p class="hint">${ds.length > 1 ? "Cabinet de groupe : chaque médecin a sa fiche." : "Ajoutez un médecin pour passer en cabinet de groupe."}</p>
+      ${ds
+        .map(
+          (d, i) => `<div class="item"><div class="item-h"><strong>${esc(d.name || "Nouveau médecin")}</strong>${listCtl("doctors", i, ds.length)}</div>
+        <div class="doc-ed">${img(`doctors.${i}.photo`, "Photo", { round: true })}<div>
+        <div class="grid2">${txt(`doctors.${i}.name`, "Nom", { bi: false, ph: "Dr. Prénom Nom" })}${txt(`doctors.${i}.role`, "Spécialité / titre")}</div>
+        ${txt(`doctors.${i}.bio`, "Présentation", { area: true, rows: 3 })}
+        <label class="f"><span>Formation & parcours (une ligne par élément) <em class="lg">${EL.toUpperCase()}</em></span>
+        <textarea rows="3" data-lines="doctors.${i}.items">${esc((d.items || []).map((x) => C.t(x, EL)).join("\n"))}</textarea></label>
+        </div></div></div>`
+        )
+        .join("")}
+      <button class="b1" data-add-doctor>${icon("user-plus")}Ajouter un médecin</button>`;
+    },
+    sections() {
+      const ss = D.sections || [];
+      return `<h2>Sections de la page</h2><p class="hint">Ajoutez, retirez, masquez ou réordonnez les blocs de votre site. Les horaires, la carte et le formulaire de rendez-vous restent toujours en bas.</p>
+      ${ss.map((s, i) => sectionEditor(s, i, ss.length)).join("")}
+      <div class="addsec"><strong>Ajouter une section :</strong>${Object.entries(SECTION_TYPES)
+        .map(([k, v]) => `<button class="b2" data-add-sec="${k}">${icon(v.icon)}${esc(v.label)}</button>`)
+        .join("")}</div>`;
+    },
+    hours() {
+      const rows = C.dayOrder
+        .map((d) => {
+          const idx = D.hours.findIndex((h) => Number(h.d) === d);
+          const h = D.hours[idx] || {};
+          const p = `hours.${idx}`;
+          const closed = !h.o || h.closed;
+          return `<tr><th>${C.DAYS.fr[d]}</th>
+          <td><label class="chk"><input type="checkbox" data-closed="${d}" ${closed ? "checked" : ""}><span>Fermé</span></label></td>
+          <td>${closed ? "" : `<input type="time" value="${esc(h.o || "")}" data-p="${p}.o" data-bi="0"> – <input type="time" value="${esc(h.c || "")}" data-p="${p}.c" data-bi="0">`}</td>
+          <td>${closed ? "" : `<input type="time" value="${esc(h.o2 || "")}" data-p="${p}.o2" data-bi="0"> – <input type="time" value="${esc(h.c2 || "")}" data-p="${p}.c2" data-bi="0">`}</td></tr>`;
+        })
+        .join("");
+      return `<h2>Horaires d'ouverture</h2><p class="hint">Deuxième plage facultative (ex. après-midi). Laissez vide pour une journée continue.</p>
+      <table class="htable"><thead><tr><th></th><th></th><th>Matin / journée</th><th>Après-midi</th></tr></thead><tbody>${rows}</tbody></table>
+      ${txt("contact.note", "Remarque sous les horaires", { ph: "Ex : Ramadan : horaires aménagés. Fermé les jours fériés." })}`;
+    },
+    contact() {
+      return `<h2>Contact & prise de rendez-vous</h2>
+      <div class="grid2">${txt("contact.phone", "Téléphone", { bi: false, ph: "+216 71 000 000" })}${txt("contact.phone2", "2e téléphone (facultatif)", { bi: false })}</div>
+      <div class="grid2">${txt("contact.whatsapp", "Numéro WhatsApp", { bi: false, ph: "21698000000", help: "Avec l'indicatif 216, sans espaces ni +." })}${txt("contact.email", "E-mail", { bi: false, type: "email" })}</div>
+      ${txt("contact.address", "Adresse", { area: true, rows: 2 })}
+      ${txt("contact.mapQuery", "Recherche Google Maps", { bi: false, help: "Le nom du cabinet ou l'adresse tels que Google Maps les trouve." })}
+      ${chk("contact.cnam", "Afficher « Conventionné CNAM »")}
+      <h3>Rendez-vous</h3>
+      ${chk("booking.form", "Formulaire de demande de rendez-vous")}
+      ${chk("booking.whatsapp", "Envoyer les demandes par WhatsApp (sinon par e-mail)")}
+      <div class="grid2">${txt("booking.medtn", "Lien de votre profil Med.tn (facultatif)", { bi: false, ph: "https://www.med.tn/..." })}${txt("booking.dabadoc", "Lien Dabadoc (facultatif)", { bi: false, ph: "https://www.dabadoc.com/tn/..." })}</div>`;
+    },
+  };
+
+  function sectionEditor(s, i, len) {
+    const T = SECTION_TYPES[s.type] || { label: s.type, icon: "square" };
+    const p = `sections.${i}`;
+    let body = "";
+    if (s.type !== "highlights" || true) body += `<div class="grid2">${txt(p + ".title", "Titre")}${s.type === "services" || s.type === "faq" || s.type === "gallery" || s.type === "team" ? txt(p + ".intro", "Sous-titre") : ""}</div>`;
+    if (s.type === "about" || s.type === "text") body += txt(p + ".text", "Texte", { area: true, rows: 6 });
+    if (s.type === "about") body += img(p + ".image", "Photo");
+    if (s.type === "team") body += `<p class="hint">Les fiches se modifient dans l'onglet « Médecins ».</p>`;
+    if (s.type === "services" || s.type === "highlights")
+      body += `<div class="subs">${(s.items || [])
+        .map(
+          (it, j) => `<div class="sub"><div class="sub-h">${icon(it.icon || "circle")}<strong>${esc(C.t(it.title, EL) || "Élément")}</strong>${listCtl(p + ".items", j, s.items.length)}</div>
+          <div class="grid3">${iconSel(`${p}.items.${j}.icon`)}${txt(`${p}.items.${j}.title`, "Titre")}${txt(`${p}.items.${j}.text`, "Description")}</div></div>`
+        )
+        .join("")}<button class="b2" data-add-item="${p}.items">${icon("plus")}Ajouter un élément</button></div>`;
+    if (s.type === "faq")
+      body += `<div class="subs">${(s.items || [])
+        .map(
+          (it, j) => `<div class="sub"><div class="sub-h"><strong>${esc(C.t(it.q, EL) || "Question")}</strong>${listCtl(p + ".items", j, s.items.length)}</div>
+          ${txt(`${p}.items.${j}.q`, "Question")}${txt(`${p}.items.${j}.a`, "Réponse", { area: true, rows: 3 })}</div>`
+        )
+        .join("")}<button class="b2" data-add-faq="${p}.items">${icon("plus")}Ajouter une question</button></div>`;
+    if (s.type === "gallery")
+      body += `<div class="galed">${(s.images || [])
+        .map(
+          (im, j) => `<div class="gi">${im.src ? `<img src="${esc(im.src)}" alt="">` : `<div class="noimg">${icon("image")}<small>Emplacement vide</small></div>`}
+          <input value="${esc(C.t(im.caption, EL))}" data-p="${p}.images.${j}.caption" data-bi="1" placeholder="Légende">
+          <div class="gi-act"><button class="ib" data-upload="${p}.images.${j}.src" title="Choisir une photo">${icon("upload")}</button>
+          <button class="ib" data-move="${p}.images" data-i="${j}" data-d="-1" ${j === 0 ? "disabled" : ""}>${icon("arrow-left")}</button>
+          <button class="ib" data-move="${p}.images" data-i="${j}" data-d="1" ${j === s.images.length - 1 ? "disabled" : ""}>${icon("arrow-right")}</button>
+          <button class="ib danger" data-del="${p}.images" data-i="${j}">${icon("trash-2")}</button></div></div>`
+        )
+        .join("")}<button class="gi gi-add" data-add-photos="${p}.images">${icon("image-plus")}<span>Ajouter des photos</span></button></div>`;
+    return `<div class="item sec-item ${s.hidden ? "is-hidden" : ""}"><div class="item-h"><span class="sec-tag">${icon(T.icon)}${esc(T.label)}</span>
+      <strong>${esc(C.t(s.title, EL))}</strong>
+      <div class="ctl"><button class="ib" title="${s.hidden ? "Afficher" : "Masquer"}" data-toggle-hide="${i}">${icon(s.hidden ? "eye-off" : "eye")}</button></div>${listCtl("sections", i, len)}</div>
+      <details ${openSecs.has(s.id) ? "open" : ""} data-sec-id="${esc(s.id)}"><summary>Modifier</summary><div class="sec-body">${body}</div></details></div>`;
+  }
+  const openSecs = new Set();
+
+  /* ---------- layout ---------- */
+  function shell() {
+    app.innerHTML = `
+<div class="adm">
+  <aside class="side">
+    <div class="side-brand">${icon("shield-plus")}<div><strong>Espace médecin</strong><small>${esc(C.t(D.cabinet.name, "fr"))}</small></div></div>
+    <nav>${TABS.map(([k, l, ic]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${icon(ic)}${l}</button>`).join("")}</nav>
+    <div class="side-foot">
+      <a href="../" target="_blank">${icon("external-link")}Voir le site</a>
+      ${cfg.mode === "demo" ? `<button data-reset>${icon("rotate-ccw")}Réinitialiser la démo</button>` : ""}
+      <button data-export>${icon("download")}Exporter (content.json)</button>
+    </div>
+  </aside>
+  <section class="main">
+    <header class="top">
+      <div class="lgsw"><span>Langue du texte :</span>${C.LANGS.map((l) => `<button data-el="${l}" class="${EL === l ? "on" : ""}">${l === "fr" ? "Français" : "English"}</button>`).join("")}</div>
+      <span class="state" id="saveState">${dirty ? "Modifications non enregistrées" : "Tout est enregistré"}</span>
+      <button class="b1" id="saveBtn" ${dirty ? "" : "disabled"}>${icon("save")}Enregistrer</button>
+    </header>
+    ${cfg.mode === "demo" ? `<div class="demo-note">${icon("info")}<span><strong>Mode démonstration :</strong> vos modifications sont enregistrées uniquement dans ce navigateur. Ouvrez « Voir le site » pour les voir en ligne.</span></div>` : ""}
+    <div class="panel" id="panel">${P[tab]()}</div>
+  </section>
+  <aside class="preview"><div class="pv-h">${icon("monitor-smartphone")}Aperçu <small>(mis à jour à l'enregistrement)</small></div><iframe id="pv" src="../?embed=1"></iframe></aside>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="files" accept="image/*" multiple hidden>
+<div class="toast" id="toast"></div>`;
+    C.refreshIcons();
+  }
+  function rerender() {
+    const sc = document.getElementById("panel") ? document.querySelector(".main").scrollTop : 0;
+    shell();
+    document.querySelector(".main").scrollTop = sc;
+  }
+  function toast(msg, bad) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => (t.className = "toast"), 2800);
+  }
+
+  /* ---------- images ---------- */
+  function readImage(file, logo) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onerror = rej;
+      r.onload = () => {
+        const im = new Image();
+        im.onerror = rej;
+        im.onload = () => {
+          const max = logo ? 600 : 1600;
+          const sc = Math.min(1, max / Math.max(im.width, im.height));
+          const cv = document.createElement("canvas");
+          cv.width = Math.round(im.width * sc);
+          cv.height = Math.round(im.height * sc);
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          res(logo ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", 0.8));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+  function pick(multi) {
+    return new Promise((res) => {
+      const inp = document.getElementById(multi ? "files" : "file");
+      inp.value = "";
+      inp.onchange = () => res([...inp.files]);
+      inp.click();
+    });
+  }
+
+  /* ---------- events ---------- */
+  function rememberOpen() {
+    document.querySelectorAll("details[data-sec-id]").forEach((d) => (d.open ? openSecs.add(d.dataset.secId) : openSecs.delete(d.dataset.secId)));
+  }
+  app.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.dataset.lines) {
+      const path = el.dataset.lines;
+      const cur = get(path) || [];
+      const lines = el.value.split("\n");
+      const next = lines.map((ln, k) => {
+        const prev = cur[k] && typeof cur[k] === "object" ? { ...cur[k] } : { fr: typeof cur[k] === "string" ? cur[k] : "" };
+        prev[EL] = ln;
+        return prev;
+      }).filter((x) => x.fr || x.en);
+      set(path, next);
+      return;
+    }
+    if (!el.dataset.p || el.dataset.chk) return;
+    if (el.dataset.bi === "1") {
+      let v = get(el.dataset.p);
+      if (v == null || typeof v !== "object") v = { fr: typeof v === "string" ? v : "" };
+      v[EL] = el.value;
+      set(el.dataset.p, v);
+    } else set(el.dataset.p, el.value);
+    if (el.type === "color") el.nextElementSibling.textContent = el.value;
+    if (el.dataset.icon) el.closest(".icrow").querySelector(".icprev").innerHTML = icon(el.value), C.refreshIcons();
+  });
+  app.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.dataset.chk) set(el.dataset.p, el.checked);
+    if (el.dataset.closed) {
+      const d = Number(el.dataset.closed);
+      let h = D.hours.find((x) => Number(x.d) === d);
+      if (!h) D.hours.push((h = { d }));
+      if (el.checked) Object.assign(h, { closed: true, o: "", c: "", o2: "", c2: "" });
+      else Object.assign(h, { closed: false, o: "09:00", c: "17:00" });
+      markDirty();
+      rerender();
+    }
+  });
+  app.addEventListener("click", async (e) => {
+    const b = e.target.closest("button, a");
+    if (!b) return;
+    const ds = b.dataset;
+    if (ds.tab) { rememberOpen(); tab = ds.tab; rerender(); document.querySelector(".main").scrollTop = 0; return; }
+    if (ds.el) { rememberOpen(); EL = ds.el; rerender(); return; }
+    if (b.id === "saveBtn") return save();
+    if (ds.themePick) { D.meta.theme = ds.themePick; markDirty(); rerender(); return; }
+    if (ds.move) {
+      rememberOpen();
+      const arr = get(ds.move), i = +ds.i, j = i + +ds.d;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      markDirty(); rerender(); return;
+    }
+    if (ds.del) {
+      const arr = get(ds.del);
+      const what = ds.del === "sections" ? "cette section" : ds.del === "doctors" ? "ce médecin" : "cet élément";
+      if (!confirm("Supprimer " + what + " ?")) return;
+      rememberOpen();
+      arr.splice(+ds.i, 1);
+      markDirty(); rerender(); return;
+    }
+    if (ds.toggleHide) { rememberOpen(); const s = D.sections[+ds.toggleHide]; s.hidden = !s.hidden; markDirty(); rerender(); return; }
+    if (ds.addDoctor !== undefined) {
+      D.doctors.push({ name: "", role: { fr: "", en: "" }, bio: { fr: "", en: "" }, photo: "", items: [] });
+      markDirty(); rerender(); return;
+    }
+    if (ds.addSec) {
+      const s = { id: ds.addSec + "-" + C.uid(), type: ds.addSec, title: { fr: SECTION_TYPES[ds.addSec].label, en: "" } };
+      if (ds.addSec === "services" || ds.addSec === "highlights") s.items = [{ icon: "check", title: { fr: "Nouvel élément" }, text: { fr: "" } }];
+      if (ds.addSec === "faq") s.items = [{ q: { fr: "Nouvelle question ?" }, a: { fr: "" } }];
+      if (ds.addSec === "gallery") s.images = [];
+      if (ds.addSec === "text" || ds.addSec === "about") s.text = { fr: "" };
+      D.sections.push(s);
+      openSecs.add(s.id);
+      markDirty(); rerender();
+      document.querySelector(".main").scrollTop = 1e6;
+      return;
+    }
+    if (ds.addItem) { rememberOpen(); get(ds.addItem).push({ icon: "check", title: { fr: "" }, text: { fr: "" } }); markDirty(); rerender(); return; }
+    if (ds.addFaq) { rememberOpen(); get(ds.addFaq).push({ q: { fr: "" }, a: { fr: "" } }); markDirty(); rerender(); return; }
+    if (ds.upload) {
+      const [f] = await pick(false);
+      if (!f) return;
+      try { set(ds.upload, await readImage(f, !!ds.logo)); rememberOpen(); rerender(); } catch (err) { toast("Image illisible.", true); }
+      return;
+    }
+    if (ds.addPhotos) {
+      const fs = await pick(true);
+      if (!fs.length) return;
+      const arr = get(ds.addPhotos);
+      for (const f of fs) {
+        try { arr.push({ src: await readImage(f), caption: { fr: "", en: "" } }); } catch (err) {}
+      }
+      rememberOpen(); markDirty(); rerender(); return;
+    }
+    if (ds.clear) { set(ds.clear, ""); rememberOpen(); rerender(); return; }
+    if (ds.reset !== undefined) {
+      if (!confirm("Revenir au contenu d'origine de la démo ? Vos modifications seront perdues.")) return;
+      C.resetDemo();
+      D = await C.loadOriginal();
+      dirty = false; rerender(); toast("Démo réinitialisée.");
+      return;
+    }
+    if (ds.export !== undefined) {
+      const blob = new Blob([JSON.stringify(D, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "content.json";
+      a.click();
+      return;
+    }
+  });
+
+  async function save() {
+    try {
+      await C.saveContent(D, password);
+      dirty = false;
+      document.getElementById("saveBtn").disabled = true;
+      document.getElementById("saveState").textContent = "Tout est enregistré";
+      toast(cfg.mode === "demo" ? "Enregistré ✓" : "Enregistré ✓ — le site sera à jour dans 1 à 2 minutes.");
+      const pv = document.getElementById("pv");
+      if (pv) pv.src = pv.src;
+    } catch (err) {
+      const full = /quota/i.test(err.name + err.message);
+      toast(full ? "Espace de démo plein : retirez quelques photos puis réessayez." : "Échec de l'enregistrement : " + err.message, true);
+    }
+  }
+  addEventListener("beforeunload", (e) => {
+    if (dirty) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  /* ---------- login ---------- */
+  function login() {
+    app.innerHTML = `<div class="login"><form id="lf">${icon("shield-plus")}<h1>Espace médecin</h1>
+      <p>${esc(C.t(D.cabinet.name, "fr"))}</p>
+      ${cfg.mode === "demo"
+        ? `<p class="demo-note">${icon("info")}<span>Démonstration : aucun mot de passe requis.</span></p>`
+        : `<label class="f"><span>Mot de passe</span><input type="password" id="pw" required autocomplete="current-password"></label>`}
+      <button class="b1" type="submit">Entrer</button><a href="../">← Retour au site</a></form></div>`;
+    C.refreshIcons();
+    document.getElementById("lf").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("pw");
+      if (pw) password = pw.value;
+      shell();
+    });
+  }
+
+  (async function () {
+    try {
+      D = (await C.loadContent()).data;
+      D.meta = D.meta || {};
+      D.hours = D.hours || [];
+      for (let d = 0; d < 7; d++) if (!D.hours.find((h) => Number(h.d) === d)) D.hours.push({ d, closed: true });
+      D.doctors = D.doctors || [];
+      D.sections = D.sections || [];
+      D.contact = D.contact || {};
+      D.booking = D.booking || {};
+      login();
+    } catch (e) {
+      app.innerHTML = "<p style='padding:2rem'>Impossible de charger le contenu : " + esc(e.message) + "</p>";
+    }
+  })();
+})();

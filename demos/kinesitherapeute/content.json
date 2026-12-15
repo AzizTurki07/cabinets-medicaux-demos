@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "theme": "doux",
+    "primary": "#0d9488",
+    "accent": "#f59e0b",
+    "icon": "person-standing"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Cabinet de Kinésithérapie Amine Zouari",
+      "en": "Amine Zouari Physiotherapy"
+    },
+    "specialty": {
+      "fr": "Kinésithérapeute",
+      "en": "Physiotherapist"
+    },
+    "tagline": {
+      "fr": "Rééducation et remise en mouvement à Monastir",
+      "en": "Rehabilitation and getting you moving again in Monastir"
+    },
+    "intro": {
+      "fr": "Rééducation après blessure ou opération, douleurs du dos, kinésithérapie du sport et rééducation respiratoire.",
+      "en": "Rehabilitation after injury or surgery, back pain, sports physiotherapy and respiratory therapy."
+    },
+    "city": "Monastir"
+  },
+  "doctors": [
+    {
+      "name": "Amine Zouari",
+      "role": {
+        "fr": "Masseur-kinésithérapeute",
+        "en": "Physiotherapist"
+      },
+      "bio": {
+        "fr": "Diplômé de l'École Supérieure des Sciences et Techniques de la Santé de Monastir, Amine Zouari a suivi plusieurs clubs sportifs de la région.",
+        "en": "A graduate of the Higher School of Health Sciences and Techniques of Monastir, Amine Zouari has worked with several local sports clubs."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Diplôme de kinésithérapie — ESSTS Monastir",
+          "en": "Physiotherapy degree — ESSTS Monastir"
+        },
+        {
+          "fr": "Thérapie manuelle",
+          "en": "Manual therapy"
+        },
+        {
+          "fr": "Kinésithérapie du sport",
+          "en": "Sports physiotherapy"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "soins",
+      "type": "services",
+      "title": {
+        "fr": "Nos prises en charge",
+        "en": "What we treat"
+      },
+      "intro": {
+        "fr": "Les séances se font sur prescription médicale.",
+        "en": "Sessions require a doctor's prescription."
+      },
+      "items": [
+        {
+          "icon": "bone",
+          "title": {
+            "fr": "Rééducation orthopédique",
+            "en": "Orthopaedic rehab"
+          },
+          "text": {
+            "fr": "Après fracture, entorse ou prothèse.",
+            "en": "After a fracture, sprain or joint replacement."
+          }
+        },
+        {
+          "icon": "person-standing",
+          "title": {
+            "fr": "Dos & cou",
+            "en": "Back & neck"
+          },
+          "text": {
+            "fr": "Lombalgies, sciatiques, cervicalgies.",
+            "en": "Low back pain, sciatica, neck pain."
+          }
+        },
+        {
+          "icon": "dumbbell",
+          "title": {
+            "fr": "Kiné du sport",
+            "en": "Sports physio"
+          },
+          "text": {
+            "fr": "Blessures musculaires et reprise sportive.",
+            "en": "Muscle injuries and return to sport."
+          }
+        },
+        {
+          "icon": "wind",
+          "title": {
+            "fr": "Kiné respiratoire",
+            "en": "Respiratory physio"
+          },
+          "text": {
+            "fr": "Bronchiolite du nourrisson, BPCO.",
+            "en": "Infant bronchiolitis, COPD."
+          }
+        },
+        {
+          "icon": "brain",
+          "title": {
+            "fr": "Rééducation neurologique",
+            "en": "Neuro rehab"
+          },
+          "text": {
+            "fr": "Après AVC, maladie de Parkinson.",
+            "en": "After stroke, Parkinson's disease."
+          }
+        },
+        {
+          "icon": "house",
+          "title": {
+            "fr": "Soins à domicile",
+            "en": "Home sessions"
+          },
+          "text": {
+            "fr": "Pour les patients peu mobiles.",
+            "en": "For patients with limited mobility."
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipe",
+      "type": "team",
+      "title": {
+        "fr": "Votre kinésithérapeute",
+        "en": "Your physiotherapist"
+      }
+    },
+    {
+      "id": "photos",
+      "type": "gallery",
+      "title": {
+        "fr": "Le cabinet",
+        "en": "The practice"
+      },
+      "images": [
+        {
+          "src": "",
+          "caption": {
+            "fr": "Plateau de rééducation",
+            "en": "Rehab area"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle de soins",
+            "en": "Treatment room"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Accueil",
+            "en": "Reception"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Matériel",
+            "en": "Equipment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Ai-je besoin d'une ordonnance ?",
+            "en": "Do I need a prescription?"
+          },
+          "a": {
+            "fr": "Oui, une prescription médicale est nécessaire pour commencer les séances et pour le remboursement.",
+            "en": "Yes, a medical prescription is required to start sessions and for reimbursement."
+          }
+        },
+        {
+          "q": {
+            "fr": "Combien de temps dure une séance ?",
+            "en": "How long is a session?"
+          },
+          "a": {
+            "fr": "Environ 45 minutes. Prévoyez une tenue confortable.",
+            "en": "About 45 minutes. Please wear comfortable clothing."
+          }
+        },
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "08:00",
+      "c": "13:00",
+      "o2": "14:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 2,
+      "o": "08:00",
+      "c": "13:00",
+      "o2": "14:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 3,
+      "o": "08:00",
+      "c": "13:00",
+      "o2": "14:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 4,
+      "o": "08:00",
+      "c": "13:00",
+      "o2": "14:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 5,
+      "o": "08:00",
+      "c": "13:00",
+      "o2": "14:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 6,
+      "o": "08:00",
+      "c": "13:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 73 000 808",
+    "whatsapp": "21600000000",
+    "email": "",
+    "address": {
+      "fr": "Avenue de la République, Résidence Dar El Ain, 5000 Monastir",
+      "en": "Avenue de la République, Dar El Ain residence, 5000 Monastir"
+    },
+    "mapQuery": "Avenue de la République, Monastir",
+    "cnam": true
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "",
+    "dabadoc": ""
+  }
+}

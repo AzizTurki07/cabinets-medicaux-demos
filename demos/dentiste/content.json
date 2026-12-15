@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "theme": "clinique",
+    "primary": "#0e7c86",
+    "accent": "#f4a261",
+    "icon": "smile"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Cabinet Dentaire Dr. Ines Gharbi",
+      "en": "Dr. Ines Gharbi Dental Practice"
+    },
+    "specialty": {
+      "fr": "Chirurgien-dentiste",
+      "en": "Dental surgeon"
+    },
+    "tagline": {
+      "fr": "Des soins dentaires pour toute la famille, aux Berges du Lac",
+      "en": "Dental care for the whole family in Les Berges du Lac"
+    },
+    "intro": {
+      "fr": "Soins conservateurs, prothèses, implants et orthodontie dans un cabinet moderne. Sur rendez-vous, du lundi au samedi.",
+      "en": "Fillings, crowns, implants and orthodontics in a modern practice. By appointment, Monday to Saturday."
+    },
+    "city": "Tunis — Lac 2"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Ines Gharbi",
+      "role": {
+        "fr": "Chirurgien-dentiste",
+        "en": "Dental surgeon"
+      },
+      "bio": {
+        "fr": "Diplômée de la Faculté de Médecine Dentaire de Monastir, le Dr. Gharbi exerce depuis 2012. Elle accorde une attention particulière à l'explication de chaque étape du traitement.",
+        "en": "A graduate of the Faculty of Dental Medicine of Monastir, Dr. Gharbi has practised since 2012. She takes time to explain every step of your treatment."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Docteur en médecine dentaire — Monastir",
+          "en": "Doctor of Dental Medicine — Monastir"
+        },
+        {
+          "fr": "Diplôme universitaire d'implantologie",
+          "en": "University diploma in implantology"
+        },
+        {
+          "fr": "Formation continue en orthodontie invisible",
+          "en": "Continuing education in clear aligners"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "infos",
+      "type": "highlights",
+      "items": [
+        {
+          "icon": "shield-check",
+          "title": {
+            "fr": "Conventionné CNAM",
+            "en": "CNAM approved"
+          },
+          "text": {
+            "fr": "Tiers payant selon votre filière",
+            "en": "Direct billing depending on your plan"
+          }
+        },
+        {
+          "icon": "languages",
+          "title": {
+            "fr": "Arabe · Français · Anglais",
+            "en": "Arabic · French · English"
+          },
+          "text": {
+            "fr": "Consultation dans votre langue",
+            "en": "Consultations in your language"
+          }
+        },
+        {
+          "icon": "car",
+          "title": {
+            "fr": "Accès facile",
+            "en": "Easy access"
+          },
+          "text": {
+            "fr": "Stationnement à proximité",
+            "en": "Parking nearby"
+          }
+        },
+        {
+          "icon": "credit-card",
+          "title": {
+            "fr": "Paiement facilité",
+            "en": "Flexible payment"
+          },
+          "text": {
+            "fr": "Échelonnement possible pour les prothèses",
+            "en": "Instalments possible for prosthetics"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soins",
+      "type": "services",
+      "title": {
+        "fr": "Nos soins",
+        "en": "Our treatments"
+      },
+      "intro": {
+        "fr": "Un plan de traitement clair est remis avant chaque soin important.",
+        "en": "A clear treatment plan is provided before any major treatment."
+      },
+      "items": [
+        {
+          "icon": "smile",
+          "title": {
+            "fr": "Soins & détartrage",
+            "en": "Check-ups & cleaning"
+          },
+          "text": {
+            "fr": "Caries, détartrage, polissage et prévention.",
+            "en": "Fillings, scaling, polishing and prevention."
+          }
+        },
+        {
+          "icon": "scan-face",
+          "title": {
+            "fr": "Implants dentaires",
+            "en": "Dental implants"
+          },
+          "text": {
+            "fr": "Remplacement des dents absentes, du bilan à la couronne.",
+            "en": "Replacing missing teeth, from assessment to crown."
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "fr": "Esthétique",
+            "en": "Cosmetic dentistry"
+          },
+          "text": {
+            "fr": "Blanchiment, facettes et couronnes céramiques.",
+            "en": "Whitening, veneers and ceramic crowns."
+          }
+        },
+        {
+          "icon": "baby",
+          "title": {
+            "fr": "Pédodontie",
+            "en": "Children's dentistry"
+          },
+          "text": {
+            "fr": "Premiers soins des enfants, en douceur.",
+            "en": "Gentle first dental care for children."
+          }
+        },
+        {
+          "icon": "scan",
+          "title": {
+            "fr": "Radiologie numérique",
+            "en": "Digital X-ray"
+          },
+          "text": {
+            "fr": "Radios panoramiques sur place, faible irradiation.",
+            "en": "On-site panoramic X-rays with low exposure."
+          }
+        },
+        {
+          "icon": "syringe",
+          "title": {
+            "fr": "Endodontie",
+            "en": "Root canals"
+          },
+          "text": {
+            "fr": "Traitement des canaux pour conserver la dent.",
+            "en": "Root canal treatment to save the tooth."
+          }
+        }
+      ]
+    },
+    {
+      "id": "medecin",
+      "type": "team",
+      "title": {
+        "fr": "Votre dentiste",
+        "en": "Your dentist"
+      }
+    },
+    {
+      "id": "cabinet",
+      "type": "about",
+      "title": {
+        "fr": "Un cabinet pensé pour votre confort",
+        "en": "A practice designed for your comfort"
+      },
+      "text": {
+        "fr": "Le cabinet est équipé d'un fauteuil de dernière génération, d'une radiologie numérique et d'une salle de stérilisation conforme aux normes.\n\nNous prenons le temps de vous accueillir, de vous écouter et de vous expliquer votre traitement avant de commencer.",
+        "en": "The practice has modern equipment, digital radiography and a sterilisation room that meets current standards.\n\nWe take the time to welcome you, listen and explain your treatment before we begin."
+      },
+      "image": ""
+    },
+    {
+      "id": "photos",
+      "type": "gallery",
+      "title": {
+        "fr": "Le cabinet en images",
+        "en": "Inside the practice"
+      },
+      "images": [
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle d'attente",
+            "en": "Waiting room"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle de soins",
+            "en": "Treatment room"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Stérilisation",
+            "en": "Sterilisation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        },
+        {
+          "q": {
+            "fr": "Prenez-vous les urgences dentaires ?",
+            "en": "Do you see dental emergencies?"
+          },
+          "a": {
+            "fr": "Oui, appelez le cabinet le matin : nous réservons des créneaux chaque jour pour les douleurs aiguës.",
+            "en": "Yes, call the practice in the morning: we keep slots every day for acute pain."
+          }
+        },
+        {
+          "q": {
+            "fr": "À partir de quel âge amener mon enfant ?",
+            "en": "When should my child first see a dentist?"
+          },
+          "a": {
+            "fr": "Une première visite est conseillée vers 3 ans, ou plus tôt en cas de douleur ou de tache sur une dent.",
+            "en": "A first visit is recommended around age 3, or earlier if there is pain or a stain on a tooth."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 2,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 3,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 4,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 5,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 6,
+      "o": "09:00",
+      "c": "14:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 71 000 101",
+    "whatsapp": "21600000000",
+    "email": "contact@dentiste-demo.tn",
+    "address": {
+      "fr": "Immeuble Les Jardins, 2e étage, Les Berges du Lac 2, 1053 Tunis",
+      "en": "Les Jardins building, 2nd floor, Les Berges du Lac 2, 1053 Tunis"
+    },
+    "mapQuery": "Les Berges du Lac 2, Tunis",
+    "cnam": true,
+    "note": {
+      "fr": "Sur rendez-vous uniquement. Fermé les jours fériés.",
+      "en": "By appointment only. Closed on public holidays."
+    }
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "https://www.med.tn/",
+    "dabadoc": ""
+  }
+}

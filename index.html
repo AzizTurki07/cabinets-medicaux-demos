@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites web pour cabinets médicaux — Démos</title>
+<meta name="description" content="Des sites web simples et professionnels pour les cabinets médicaux en Tunisie : démos par spécialité, espace médecin, prise de rendez-vous WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0f172a; --mut: #5b6478; --line: #e5e9f0; --p: #2563eb; --bg: #f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  [data-lucide], svg.lucide { width: 1.1em; height: 1.1em; flex: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+  header { background: radial-gradient(900px 400px at 80% 0%, #dbeafe, transparent 70%), radial-gradient(700px 300px at 0% 100%, #ccfbf1, transparent 70%), #fff; border-bottom: 1px solid var(--line); padding: 72px 0 64px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--p); background: #eff6ff; padding: 6px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.03em; margin: 18px 0 16px; max-width: 15em; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin: 0 0 8px; }
+  .lead { font-size: 1.15rem; color: var(--mut); max-width: 40em; margin: 0 0 28px; }
+  .pts { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 0; list-style: none; font-weight: 600; }
+  .pts li { display: flex; gap: 8px; align-items: center; }
+  .pts svg { color: #16a34a; }
+  section { padding: 72px 0; }
+  .sub { color: var(--mut); margin: 0 0 32px; max-width: 46em; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filters button { font: 600 0.88rem var(--font, inherit); border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--mut); }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .demo { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+  .demo:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.3); }
+  .thumb { height: 170px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 24px; gap: 18px; text-decoration: none; }
+  .thumb .ic { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; color: #fff; font-size: 36px; flex: none; }
+  .thumb .lines { flex: 1; display: grid; gap: 8px; }
+  .thumb .lines i { display: block; height: 10px; border-radius: 6px; background: currentColor; opacity: 0.18; }
+  .thumb .lines i:nth-child(1) { width: 90%; height: 14px; opacity: 0.55; }
+  .thumb .lines i:nth-child(2) { width: 70%; }
+  .thumb .lines i:nth-child(3) { width: 40%; height: 22px; border-radius: 999px; opacity: 0.9; }
+  .th-clinique { background: radial-gradient(400px 200px at 100% 0%, color-mix(in srgb, var(--c) 18%, white), #fff); color: var(--c); }
+  .th-clinique .ic { background: linear-gradient(140deg, var(--c), var(--a)); }
+  .th-chaleur { background: #fbf7f2; color: var(--c); flex-direction: column; justify-content: center; text-align: center; }
+  .th-chaleur .ic { border-radius: 50%; background: var(--c); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 14%, #fbf7f2); width: 64px; height: 64px; font-size: 28px; }
+  .th-chaleur .lines { width: 70%; justify-items: center; }
+  .th-doux { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 16%, white), color-mix(in srgb, var(--a) 18%, white)); color: var(--c); }
+  .th-doux .ic { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; background: linear-gradient(140deg, var(--a), var(--c)); }
+  .th-elegance { background: linear-gradient(170deg, var(--c), color-mix(in srgb, var(--c) 70%, black)); color: var(--a); }
+  .th-elegance .ic { background: none; border: 1px solid var(--a); border-radius: 50%; color: var(--a); }
+  .tag { position: absolute; top: 12px; right: 12px; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: var(--ink); }
+  .body { padding: 18px 20px 20px; display: grid; gap: 4px; flex: 1; }
+  .body h3 { margin: 0; font-size: 1.1rem; }
+  .body p { margin: 0 0 12px; color: var(--mut); font-size: 0.92rem; }
+  .acts { display: flex; gap: 8px; margin-top: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 0.9rem; padding: 9px 14px; border-radius: 10px; text-decoration: none; background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+  .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feat div { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
+  .feat svg { width: 26px; height: 26px; color: var(--p); }
+  .feat h3 { margin: 10px 0 4px; font-size: 1.02rem; }
+  .feat p { margin: 0; color: var(--mut); font-size: 0.92rem; }
+  .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 860px; }
+  .offer { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .offer.hi { border: 2px solid var(--p); box-shadow: 0 20px 40px -24px rgba(37, 99, 235, 0.5); }
+  .offer h3 { margin: 0; font-size: 1.15rem; }
+  .price { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 4px; }
+  .price small { font-size: 1rem; color: var(--mut); font-weight: 600; }
+  .offer ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
+  .offer li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.95rem; }
+  .offer li svg { color: #16a34a; margin-top: 4px; }
+  .note { display: flex; gap: 12px; padding: 18px 20px; border-radius: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; max-width: 860px; margin-top: 28px; font-size: 0.93rem; }
+  .note svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  footer { padding: 32px 0 48px; color: var(--mut); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow"><i data-lucide="stethoscope"></i>Cabinets médicaux · Tunisie</span>
+    <h1>Un site web professionnel pour votre cabinet, prêt en quelques jours</h1>
+    <p class="lead">Présentez votre cabinet, vos horaires et votre adresse, et recevez les demandes de rendez-vous sur WhatsApp. Vous modifiez vous-même textes et photos depuis votre espace médecin.</p>
+    <ul class="pts">
+      <li><i data-lucide="check"></i>Français & anglais</li>
+      <li><i data-lucide="check"></i>Adapté au téléphone</li>
+      <li><i data-lucide="check"></i>Rendez-vous WhatsApp, Med.tn, Dabadoc</li>
+      <li><i data-lucide="check"></i>Espace médecin inclus</li>
+    </ul>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Les démos</h2>
+    <p class="sub">Chaque site existe en 4 styles. Ouvrez une démo, puis son <strong>espace médecin</strong> pour modifier le contenu en direct (les modifications restent dans votre navigateur).</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Ce que contient chaque site</h2>
+    <p class="sub">Tout ce qu'un patient cherche avant de venir, sans rien de superflu.</p>
+    <div class="feat">
+      <div><i data-lucide="calendar-check"></i><h3>Demande de rendez-vous</h3><p>Formulaire qui envoie la demande sur le WhatsApp du cabinet, et liens Med.tn / Dabadoc.</p></div>
+      <div><i data-lucide="clock"></i><h3>Horaires en direct</h3><p>« Ouvert maintenant » ou « Fermé » selon l'heure, horaires du samedi et remarques (Ramadan, jours fériés).</p></div>
+      <div><i data-lucide="map-pin"></i><h3>Carte & itinéraire</h3><p>Google Maps intégré, bouton itinéraire, appel en un clic.</p></div>
+      <div><i data-lucide="pencil-ruler"></i><h3>Espace médecin</h3><p>Ajoutez des photos, des sections, des médecins ; modifiez les horaires sans connaissances techniques.</p></div>
+      <div><i data-lucide="languages"></i><h3>Bilingue</h3><p>Français et anglais, avec un bouton pour changer de langue.</p></div>
+      <div><i data-lucide="shield-check"></i><h3>Sobre et informatif</h3><p>Pas d'avis patients, de prix ni de promesses : un contenu purement informatif.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Offres</h2>
+    <p class="sub">Paiement unique pour la création du site. Nom de domaine (.tn ou .com) et hébergement en option.</p>
+    <div class="offers">
+      <div class="offer">
+        <h3>Cabinet individuel</h3>
+        <div class="price">500 <small>DT</small></div>
+        <p class="sub" style="margin:0">Pour un médecin.</p>
+        <ul>
+          <li><i data-lucide="check"></i>Site complet en français et en anglais</li>
+          <li><i data-lucide="check"></i>Choix du style et des couleurs</li>
+          <li><i data-lucide="check"></i>Rendez-vous WhatsApp + liens Med.tn / Dabadoc</li>
+          <li><i data-lucide="check"></i>Espace médecin pour modifier le contenu</li>
+          <li><i data-lucide="check"></i>Mise en ligne et Google Maps</li>
+        </ul>
+      </div>
+      <div class="offer hi">
+        <h3>Cabinet de groupe</h3>
+        <div class="price">800 <small>DT</small></div>
+        <p class="sub" style="margin:0">Pour plusieurs médecins.</p>
+        <ul>
+          <li><i data-lucide="check"></i>Tout le contenu de l'offre individuelle</li>
+          <li><i data-lucide="check"></i>Une fiche par médecin</li>
+          <li><i data-lucide="check"></i>Choix du médecin dans la demande de rendez-vous</li>
+          <li><i data-lucide="check"></i>Page des spécialités du centre</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><i data-lucide="info"></i><span>Les sites sont conçus pour rester informatifs, conformément au principe d'interdiction de la publicité médicale. Chaque médecin reste responsable du contenu publié et peut vérifier les règles auprès du Conseil National de l'Ordre des Médecins.</span></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Cabinets, médecins et numéros de ces démos sont fictifs.</div></footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(async function () {
+  const THEMES = { clinique: "Clinique", chaleur: "Chaleur", doux: "Doux", elegance: "Élégance" };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const list = await (await fetch("demos/index.json")).json();
+  let filter = "all";
+  const fl = document.getElementById("filters");
+  const grid = document.getElementById("grid");
+  const opts = [["all", "Toutes"], ...Object.entries(THEMES).map(([k, v]) => [k, "Style " + v]), ["group", "Cabinets de groupe"]];
+  function draw() {
+    fl.innerHTML = opts.map(([k, l]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("");
+    grid.innerHTML = list
+      .filter((d) => filter === "all" || d.theme === filter || (filter === "group" && d.doctors > 1))
+      .map((d) => `<article class="demo">
+        <a class="thumb th-${d.theme}" href="demos/${d.slug}/" style="--c:${d.primary};--a:${d.accent}">
+          <span class="ic"><i data-lucide="${esc(d.icon)}"></i></span><span class="lines"><i></i><i></i><i></i></span>
+          <span class="tag">${THEMES[d.theme]}${d.doctors > 1 ? " · " + d.doctors + " médecins" : ""}</span></a>
+        <div class="body"><h3>${esc(d.specialty.fr)}</h3><p>${esc(d.name.fr)} — ${esc(d.city)}</p>
+          <div class="acts"><a class="btn" href="demos/${d.slug}/"><i data-lucide="eye"></i>Voir le site</a>
+          <a class="btn ghost" href="demos/${d.slug}/admin/"><i data-lucide="pencil"></i>Espace médecin</a></div></div>
+      </article>`)
+      .join("");
+    lucide.createIcons();
+  }
+  fl.addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "dentiste",
+    "theme": "clinique",
+    "primary": "#0e7c86",
+    "accent": "#f4a261",
+    "icon": "smile",
+    "name": {
+      "fr": "Cabinet Dentaire Dr. Ines Gharbi",
+      "en": "Dr. Ines Gharbi Dental Practice"
+    },
+    "specialty": {
+      "fr": "Chirurgien-dentiste",
+      "en": "Dental surgeon"
+    },
+    "city": "Tunis — Lac 2",
+    "doctors": 1
+  },
+  {
+    "slug": "generaliste",
+    "theme": "chaleur",
+    "primary": "#b4532a",
+    "accent": "#e9b872",
+    "icon": "stethoscope",
+    "name": {
+      "fr": "Cabinet Dr. Karim Ben Salah",
+      "en": "Dr. Karim Ben Salah's Practice"
+    },
+    "specialty": {
+      "fr": "Médecine générale",
+      "en": "General practice"
+    },
+    "city": "Sousse",
+    "doctors": 1
+  },
+  {
+    "slug": "pediatre",
+    "theme": "doux",
+    "primary": "#3b82f6",
+    "accent": "#fb7185",
+    "icon": "baby",
+    "name": {
+      "fr": "Cabinet de Pédiatrie Dr. Leila Mansour",
+      "en": "Dr. Leila Mansour Paediatrics"
+    },
+    "specialty": {
+      "fr": "Pédiatre",
+      "en": "Paediatrician"
+    },
+    "city": "Ariana — Ennasr",
+    "doctors": 1
+  },
+  {
+    "slug": "gynecologue",
+    "theme": "elegance",
+    "primary": "#4a1f3d",
+    "accent": "#d4af7a",
+    "icon": "flower-2",
+    "name": {
+      "fr": "Dr. Sonia Trabelsi",
+      "en": "Dr. Sonia Trabelsi"
+    },
+    "specialty": {
+      "fr": "Gynécologue-obstétricienne",
+      "en": "Obstetrician-gynaecologist"
+    },
+    "city": "Tunis — El Menzah",
+    "doctors": 1
+  },
+  {
+    "slug": "dermatologue",
+    "theme": "elegance",
+    "primary": "#1f4d45",
+    "accent": "#d9b48f",
+    "icon": "sparkles",
+    "name": {
+      "fr": "Dr. Yasmine Chebbi",
+      "en": "Dr. Yasmine Chebbi"
+    },
+    "specialty": {
+      "fr": "Dermatologue",
+      "en": "Dermatologist"
+    },
+    "city": "La Marsa",
+    "doctors": 1
+  },
+  {
+    "slug": "ophtalmologue",
+    "theme": "clinique",
+    "primary": "#1d4ed8",
+    "accent": "#22d3ee",
+    "icon": "eye",
+    "name": {
+      "fr": "Centre d'Ophtalmologie Dr. Mehdi Kammoun",
+      "en": "Dr. Mehdi Kammoun Eye Centre"
+    },
+    "specialty": {
+      "fr": "Ophtalmologiste",
+      "en": "Ophthalmologist"
+    },
+    "city": "Sfax",
+    "doctors": 1
+  },
+  {
+    "slug": "cardiologue",
+    "theme": "chaleur",
+    "primary": "#a31d36",
+    "accent": "#f2a65a",
+    "icon": "heart-pulse",
+    "name": {
+      "fr": "Cabinet de Cardiologie Dr. Nabil Jaziri",
+      "en": "Dr. Nabil Jaziri Cardiology"
+    },
+    "specialty": {
+      "fr": "Cardiologue",
+      "en": "Cardiologist"
+    },
+    "city": "Nabeul",
+    "doctors": 1
+  },
+  {
+    "slug": "kinesitherapeute",
+    "theme": "doux",
+    "primary": "#0d9488",
+    "accent": "#f59e0b",
+    "icon": "person-standing",
+    "name": {
+      "fr": "Cabinet de Kinésithérapie Amine Zouari",
+      "en": "Amine Zouari Physiotherapy"
+    },
+    "specialty": {
+      "fr": "Kinésithérapeute",
+      "en": "Physiotherapist"
+    },
+    "city": "Monastir",
+    "doctors": 1
+  },
+  {
+    "slug": "psychiatre",
+    "theme": "chaleur",
+    "primary": "#4d6b53",
+    "accent": "#c9a66b",
+    "icon": "brain",
+    "name": {
+      "fr": "Cabinet Dr. Rim Haddad",
+      "en": "Dr. Rim Haddad's Practice"
+    },
+    "specialty": {
+      "fr": "Psychiatre",
+      "en": "Psychiatrist"
+    },
+    "city": "Bizerte",
+    "doctors": 1
+  },
+  {
+    "slug": "centre-medical",
+    "theme": "clinique",
+    "primary": "#1e3a8a",
+    "accent": "#14b8a6",
+    "icon": "hospital",
+    "name": {
+      "fr": "Centre Médical Les Oliviers",
+      "en": "Les Oliviers Medical Centre"
+    },
+    "specialty": {
+      "fr": "Cabinet de groupe pluridisciplinaire",
+      "en": "Multi-specialty group practice"
+    },
+    "city": "Tunis — Centre Urbain Nord",
+    "doctors": 5
+  }
+]

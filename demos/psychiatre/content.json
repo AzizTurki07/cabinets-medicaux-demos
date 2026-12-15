@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "theme": "chaleur",
+    "primary": "#4d6b53",
+    "accent": "#c9a66b",
+    "icon": "brain"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Cabinet Dr. Rim Haddad",
+      "en": "Dr. Rim Haddad's Practice"
+    },
+    "specialty": {
+      "fr": "Psychiatre",
+      "en": "Psychiatrist"
+    },
+    "tagline": {
+      "fr": "Un espace d'écoute et de soins à Bizerte",
+      "en": "A place to be heard and cared for in Bizerte"
+    },
+    "intro": {
+      "fr": "Consultations pour adultes et adolescents : anxiété, dépression, troubles du sommeil, addictions. Dans la confidentialité.",
+      "en": "Consultations for adults and teenagers: anxiety, depression, sleep problems, addiction. In complete confidentiality."
+    },
+    "city": "Bizerte"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Rim Haddad",
+      "role": {
+        "fr": "Psychiatre",
+        "en": "Psychiatrist"
+      },
+      "bio": {
+        "fr": "Le Dr. Haddad a exercé à l'hôpital Razi avant de s'installer à Bizerte. Elle associe suivi médical et psychothérapie.",
+        "en": "Dr. Haddad worked at Razi Hospital before settling in Bizerte. She combines medical follow-up with psychotherapy."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Spécialiste en psychiatrie — Faculté de Médecine de Tunis",
+          "en": "Psychiatry specialist — Faculty of Medicine of Tunis"
+        },
+        {
+          "fr": "Formation en thérapies cognitives et comportementales",
+          "en": "Training in cognitive behavioural therapy"
+        },
+        {
+          "fr": "Diplôme d'addictologie",
+          "en": "Diploma in addiction medicine"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "soins",
+      "type": "services",
+      "title": {
+        "fr": "Accompagnement",
+        "en": "Support"
+      },
+      "items": [
+        {
+          "icon": "brain",
+          "title": {
+            "fr": "Anxiété & stress",
+            "en": "Anxiety & stress"
+          },
+          "text": {
+            "fr": "Crises d'angoisse, phobies, épuisement.",
+            "en": "Panic attacks, phobias, burnout."
+          }
+        },
+        {
+          "icon": "sun",
+          "title": {
+            "fr": "Dépression",
+            "en": "Depression"
+          },
+          "text": {
+            "fr": "Évaluation, traitement et suivi.",
+            "en": "Assessment, treatment and follow-up."
+          }
+        },
+        {
+          "icon": "clock",
+          "title": {
+            "fr": "Troubles du sommeil",
+            "en": "Sleep problems"
+          },
+          "text": {
+            "fr": "Insomnie et rythmes perturbés.",
+            "en": "Insomnia and disrupted sleep patterns."
+          }
+        },
+        {
+          "icon": "users",
+          "title": {
+            "fr": "Adolescents",
+            "en": "Teenagers"
+          },
+          "text": {
+            "fr": "Consultations dédiées, avec ou sans les parents.",
+            "en": "Dedicated consultations, with or without parents."
+          }
+        },
+        {
+          "icon": "hand-heart",
+          "title": {
+            "fr": "Addictions",
+            "en": "Addiction"
+          },
+          "text": {
+            "fr": "Tabac, alcool et autres dépendances.",
+            "en": "Tobacco, alcohol and other dependencies."
+          }
+        },
+        {
+          "icon": "message-circle",
+          "title": {
+            "fr": "Psychothérapie",
+            "en": "Psychotherapy"
+          },
+          "text": {
+            "fr": "Séances de TCC individuelles.",
+            "en": "Individual CBT sessions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "medecin",
+      "type": "team",
+      "title": {
+        "fr": "Votre psychiatre",
+        "en": "Your psychiatrist"
+      }
+    },
+    {
+      "id": "confidentialite",
+      "type": "text",
+      "title": {
+        "fr": "Confidentialité",
+        "en": "Confidentiality"
+      },
+      "text": {
+        "fr": "Tout ce qui est dit en consultation reste strictement confidentiel, conformément au secret médical.\n\nLa salle d'attente est aménagée pour préserver la discrétion de chacun.",
+        "en": "Everything said in consultation remains strictly confidential, under medical secrecy.\n\nThe waiting room is arranged to protect everyone's privacy."
+      }
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Combien de temps dure une première consultation ?",
+            "en": "How long is a first consultation?"
+          },
+          "a": {
+            "fr": "Environ 45 minutes, le temps de faire connaissance et de comprendre votre situation.",
+            "en": "About 45 minutes, to get to know you and understand your situation."
+          }
+        },
+        {
+          "q": {
+            "fr": "Que faire en cas de crise ?",
+            "en": "What should I do in a crisis?"
+          },
+          "a": {
+            "fr": "Si vous ou un proche êtes en danger immédiat, appelez le 190 ou rendez-vous aux urgences les plus proches.",
+            "en": "If you or someone close to you is in immediate danger, call 190 or go to the nearest emergency department."
+          }
+        },
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 2,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 3,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 4,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 5,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "15:00",
+      "c2": "19:00"
+    },
+    {
+      "d": 6,
+      "o": "09:00",
+      "c": "13:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 72 000 909",
+    "whatsapp": "21600000000",
+    "email": "",
+    "address": {
+      "fr": "Rue Ibn Khaldoun, Immeuble Corniche, 7000 Bizerte",
+      "en": "Rue Ibn Khaldoun, Corniche building, 7000 Bizerte"
+    },
+    "mapQuery": "Corniche, Bizerte",
+    "cnam": true
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "https://www.med.tn/",
+    "dabadoc": ""
+  }
+}

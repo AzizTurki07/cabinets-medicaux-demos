@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "theme": "clinique",
+    "primary": "#1d4ed8",
+    "accent": "#22d3ee",
+    "icon": "eye"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Centre d'Ophtalmologie Dr. Mehdi Kammoun",
+      "en": "Dr. Mehdi Kammoun Eye Centre"
+    },
+    "specialty": {
+      "fr": "Ophtalmologiste",
+      "en": "Ophthalmologist"
+    },
+    "tagline": {
+      "fr": "Examens de la vue et suivi ophtalmologique à Sfax",
+      "en": "Eye exams and ophthalmology care in Sfax"
+    },
+    "intro": {
+      "fr": "Bilan visuel complet, dépistage du glaucome et de la rétinopathie diabétique, suivi des enfants et chirurgie de la cataracte.",
+      "en": "Full eye exams, glaucoma and diabetic retinopathy screening, children's eye care and cataract surgery."
+    },
+    "city": "Sfax"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Mehdi Kammoun",
+      "role": {
+        "fr": "Ophtalmologiste",
+        "en": "Ophthalmologist"
+      },
+      "bio": {
+        "fr": "Ancien assistant au CHU Habib Bourguiba de Sfax, le Dr. Kammoun opère la cataracte en clinique et assure le suivi au cabinet.",
+        "en": "A former assistant at Habib Bourguiba University Hospital in Sfax, Dr. Kammoun performs cataract surgery in clinic and follow-up at the practice."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Spécialiste en ophtalmologie — Faculté de Médecine de Sfax",
+          "en": "Ophthalmology specialist — Faculty of Medicine of Sfax"
+        },
+        {
+          "fr": "Diplôme de chirurgie de la cataracte",
+          "en": "Diploma in cataract surgery"
+        },
+        {
+          "fr": "Diplôme de rétine médicale",
+          "en": "Diploma in medical retina"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "infos",
+      "type": "highlights",
+      "items": [
+        {
+          "icon": "shield-check",
+          "title": {
+            "fr": "Conventionné CNAM",
+            "en": "CNAM approved"
+          },
+          "text": {
+            "fr": "Tiers payant selon votre filière",
+            "en": "Direct billing depending on your plan"
+          }
+        },
+        {
+          "icon": "languages",
+          "title": {
+            "fr": "Arabe · Français · Anglais",
+            "en": "Arabic · French · English"
+          },
+          "text": {
+            "fr": "Consultation dans votre langue",
+            "en": "Consultations in your language"
+          }
+        },
+        {
+          "icon": "car",
+          "title": {
+            "fr": "Accès facile",
+            "en": "Easy access"
+          },
+          "text": {
+            "fr": "Stationnement à proximité",
+            "en": "Parking nearby"
+          }
+        },
+        {
+          "icon": "monitor",
+          "title": {
+            "fr": "Équipement complet",
+            "en": "Full equipment"
+          },
+          "text": {
+            "fr": "OCT, champ visuel, topographie",
+            "en": "OCT, visual field, topography"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soins",
+      "type": "services",
+      "title": {
+        "fr": "Examens & soins",
+        "en": "Exams & care"
+      },
+      "items": [
+        {
+          "icon": "glasses",
+          "title": {
+            "fr": "Bilan de la vue",
+            "en": "Eye test"
+          },
+          "text": {
+            "fr": "Mesure de la vue et prescription de lunettes ou lentilles.",
+            "en": "Vision test and prescription for glasses or contact lenses."
+          }
+        },
+        {
+          "icon": "eye",
+          "title": {
+            "fr": "Glaucome",
+            "en": "Glaucoma"
+          },
+          "text": {
+            "fr": "Mesure de la pression oculaire et champ visuel.",
+            "en": "Eye pressure measurement and visual field test."
+          }
+        },
+        {
+          "icon": "droplet",
+          "title": {
+            "fr": "Rétinopathie diabétique",
+            "en": "Diabetic retinopathy"
+          },
+          "text": {
+            "fr": "Fond d'œil et OCT pour les patients diabétiques.",
+            "en": "Fundus exam and OCT for diabetic patients."
+          }
+        },
+        {
+          "icon": "scan-face",
+          "title": {
+            "fr": "Cataracte",
+            "en": "Cataract"
+          },
+          "text": {
+            "fr": "Bilan préopératoire, chirurgie et suivi.",
+            "en": "Pre-op assessment, surgery and follow-up."
+          }
+        },
+        {
+          "icon": "baby",
+          "title": {
+            "fr": "Ophtalmologie de l'enfant",
+            "en": "Children's eye care"
+          },
+          "text": {
+            "fr": "Dépistage du strabisme et des troubles de la vue.",
+            "en": "Screening for squint and vision problems."
+          }
+        },
+        {
+          "icon": "monitor",
+          "title": {
+            "fr": "Écrans & fatigue visuelle",
+            "en": "Screens & eye strain"
+          },
+          "text": {
+            "fr": "Conseils et traitement de la sécheresse oculaire.",
+            "en": "Advice and treatment for dry eyes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "medecin",
+      "type": "team",
+      "title": {
+        "fr": "Votre ophtalmologiste",
+        "en": "Your ophthalmologist"
+      }
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Puis-je conduire après la consultation ?",
+            "en": "Can I drive after my appointment?"
+          },
+          "a": {
+            "fr": "Si un fond d'œil est prévu, des gouttes dilatent la pupille pendant quelques heures : venez accompagné.",
+            "en": "If a fundus exam is planned, drops will dilate your pupils for a few hours: please come with someone."
+          }
+        },
+        {
+          "q": {
+            "fr": "Faut-il apporter mes lunettes ?",
+            "en": "Should I bring my glasses?"
+          },
+          "a": {
+            "fr": "Oui, apportez vos lunettes et lentilles actuelles ainsi que vos anciennes ordonnances.",
+            "en": "Yes, bring your current glasses and lenses as well as previous prescriptions."
+          }
+        },
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 2,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 3,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 4,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 5,
+      "o": "08:30",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 6,
+      "o": "08:30",
+      "c": "13:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 74 000 606",
+    "whatsapp": "21600000000",
+    "email": "contact@ophtalmo-demo.tn",
+    "address": {
+      "fr": "Route de Tunis km 1, Immeuble Ennour, 3000 Sfax",
+      "en": "Route de Tunis km 1, Ennour building, 3000 Sfax"
+    },
+    "mapQuery": "Route de Tunis, Sfax",
+    "cnam": true
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "https://www.med.tn/",
+    "dabadoc": ""
+  }
+}

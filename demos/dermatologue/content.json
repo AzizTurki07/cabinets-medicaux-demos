@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "theme": "elegance",
+    "primary": "#1f4d45",
+    "accent": "#d9b48f",
+    "icon": "sparkles"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Dr. Yasmine Chebbi",
+      "en": "Dr. Yasmine Chebbi"
+    },
+    "specialty": {
+      "fr": "Dermatologue",
+      "en": "Dermatologist"
+    },
+    "tagline": {
+      "fr": "Dermatologie médicale et esthétique à La Marsa",
+      "en": "Medical and aesthetic dermatology in La Marsa"
+    },
+    "intro": {
+      "fr": "Diagnostic et traitement des maladies de la peau, des cheveux et des ongles. Dépistage des grains de beauté.",
+      "en": "Diagnosis and treatment of skin, hair and nail conditions. Mole screening."
+    },
+    "city": "La Marsa"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Yasmine Chebbi",
+      "role": {
+        "fr": "Dermatologue-vénérologue",
+        "en": "Dermatologist-venereologist"
+      },
+      "bio": {
+        "fr": "Formée à Tunis et à Paris, le Dr. Chebbi consacre une partie de son activité au dépistage des cancers de la peau.",
+        "en": "Trained in Tunis and Paris, Dr. Chebbi dedicates part of her work to skin cancer screening."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Spécialiste en dermatologie — Faculté de Médecine de Tunis",
+          "en": "Dermatology specialist — Faculty of Medicine of Tunis"
+        },
+        {
+          "fr": "Diplôme de dermoscopie",
+          "en": "Diploma in dermoscopy"
+        },
+        {
+          "fr": "Diplôme de lasers en dermatologie",
+          "en": "Diploma in dermatological lasers"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "soins",
+      "type": "services",
+      "title": {
+        "fr": "Domaines de soins",
+        "en": "Areas of care"
+      },
+      "items": [
+        {
+          "icon": "droplet",
+          "title": {
+            "fr": "Acné & rosacée",
+            "en": "Acne & rosacea"
+          },
+          "text": {
+            "fr": "Traitement adapté à chaque type de peau.",
+            "en": "Treatment tailored to each skin type."
+          }
+        },
+        {
+          "icon": "scan",
+          "title": {
+            "fr": "Dépistage des grains de beauté",
+            "en": "Mole screening"
+          },
+          "text": {
+            "fr": "Examen complet au dermatoscope.",
+            "en": "Full examination with a dermatoscope."
+          }
+        },
+        {
+          "icon": "hand-heart",
+          "title": {
+            "fr": "Eczéma & psoriasis",
+            "en": "Eczema & psoriasis"
+          },
+          "text": {
+            "fr": "Prise en charge des maladies chroniques de la peau.",
+            "en": "Care for chronic skin conditions."
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "fr": "Dermatologie esthétique",
+            "en": "Aesthetic dermatology"
+          },
+          "text": {
+            "fr": "Taches, cicatrices et soins du visage.",
+            "en": "Pigmentation, scars and facial care."
+          }
+        },
+        {
+          "icon": "leaf",
+          "title": {
+            "fr": "Cheveux & ongles",
+            "en": "Hair & nails"
+          },
+          "text": {
+            "fr": "Chute de cheveux, infections des ongles.",
+            "en": "Hair loss, nail infections."
+          }
+        },
+        {
+          "icon": "sun",
+          "title": {
+            "fr": "Peau & soleil",
+            "en": "Sun & skin"
+          },
+          "text": {
+            "fr": "Conseils de photoprotection et suivi.",
+            "en": "Sun protection advice and follow-up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "medecin",
+      "type": "team",
+      "title": {
+        "fr": "Votre dermatologue",
+        "en": "Your dermatologist"
+      }
+    },
+    {
+      "id": "photos",
+      "type": "gallery",
+      "title": {
+        "fr": "Le cabinet",
+        "en": "The practice"
+      },
+      "images": [
+        {
+          "src": "",
+          "caption": {
+            "fr": "Accueil",
+            "en": "Reception"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle de consultation",
+            "en": "Consultation room"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle de soins",
+            "en": "Treatment room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "À quelle fréquence faire contrôler mes grains de beauté ?",
+            "en": "How often should my moles be checked?"
+          },
+          "a": {
+            "fr": "Une fois par an en général, et sans attendre si un grain de beauté change de taille, de forme ou de couleur.",
+            "en": "Usually once a year, and straight away if a mole changes size, shape or colour."
+          }
+        },
+        {
+          "q": {
+            "fr": "Dois-je venir maquillée ?",
+            "en": "Can I wear make-up to my appointment?"
+          },
+          "a": {
+            "fr": "Pour un examen du visage, venez de préférence sans maquillage.",
+            "en": "For a facial examination, please come without make-up if possible."
+          }
+        },
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 2,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 3,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 4,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 5,
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "14:30",
+      "c2": "18:30"
+    },
+    {
+      "d": 6,
+      "closed": true
+    }
+  ],
+  "contact": {
+    "phone": "+216 71 000 505",
+    "whatsapp": "21600000000",
+    "email": "",
+    "address": {
+      "fr": "Rue du Maroc, Immeuble Sidi Abdelaziz, 2070 La Marsa",
+      "en": "Rue du Maroc, Sidi Abdelaziz building, 2070 La Marsa"
+    },
+    "mapQuery": "La Marsa, Tunisie",
+    "cnam": false
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "",
+    "dabadoc": "https://www.dabadoc.com/tn/"
+  }
+}

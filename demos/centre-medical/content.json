@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "theme": "clinique",
+    "primary": "#1e3a8a",
+    "accent": "#14b8a6",
+    "icon": "hospital"
+  },
+  "cabinet": {
+    "name": {
+      "fr": "Centre Médical Les Oliviers",
+      "en": "Les Oliviers Medical Centre"
+    },
+    "specialty": {
+      "fr": "Cabinet de groupe pluridisciplinaire",
+      "en": "Multi-specialty group practice"
+    },
+    "tagline": {
+      "fr": "Cinq spécialités réunies sous un même toit",
+      "en": "Five specialties under one roof"
+    },
+    "intro": {
+      "fr": "Médecine générale, pédiatrie, gynécologie, cardiologie et radiologie au Centre Urbain Nord. Prenez rendez-vous avec le médecin de votre choix.",
+      "en": "General practice, paediatrics, gynaecology, cardiology and radiology in Centre Urbain Nord. Book with the doctor of your choice."
+    },
+    "city": "Tunis — Centre Urbain Nord"
+  },
+  "doctors": [
+    {
+      "name": "Dr. Hichem Mejri",
+      "role": {
+        "fr": "Médecin généraliste",
+        "en": "General practitioner"
+      },
+      "bio": {
+        "fr": "Médecine de famille, suivi des maladies chroniques et certificats.",
+        "en": "Family medicine, chronic disease follow-up and certificates."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Faculté de Médecine de Tunis",
+          "en": "Faculty of Medicine of Tunis"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Amel Bouaziz",
+      "role": {
+        "fr": "Pédiatre",
+        "en": "Paediatrician"
+      },
+      "bio": {
+        "fr": "Suivi du nourrisson et de l'enfant, vaccinations.",
+        "en": "Baby and child follow-up, vaccinations."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Spécialiste en pédiatrie",
+          "en": "Paediatrics specialist"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Nour Saidi",
+      "role": {
+        "fr": "Gynécologue-obstétricienne",
+        "en": "Obstetrician-gynaecologist"
+      },
+      "bio": {
+        "fr": "Suivi gynécologique et de grossesse, échographie.",
+        "en": "Gynaecological and pregnancy care, ultrasound."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Diplôme d'échographie obstétricale",
+          "en": "Diploma in obstetric ultrasound"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Walid Ferchichi",
+      "role": {
+        "fr": "Cardiologue",
+        "en": "Cardiologist"
+      },
+      "bio": {
+        "fr": "ECG, échographie cardiaque et épreuve d'effort.",
+        "en": "ECG, echocardiography and stress tests."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Diplôme d'échocardiographie",
+          "en": "Diploma in echocardiography"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Salma Khelifi",
+      "role": {
+        "fr": "Radiologue",
+        "en": "Radiologist"
+      },
+      "bio": {
+        "fr": "Radiographie, échographie et mammographie.",
+        "en": "X-ray, ultrasound and mammography."
+      },
+      "photo": "",
+      "items": [
+        {
+          "fr": "Spécialiste en radiologie",
+          "en": "Radiology specialist"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "infos",
+      "type": "highlights",
+      "items": [
+        {
+          "icon": "shield-check",
+          "title": {
+            "fr": "Conventionné CNAM",
+            "en": "CNAM approved"
+          },
+          "text": {
+            "fr": "Tiers payant selon votre filière",
+            "en": "Direct billing depending on your plan"
+          }
+        },
+        {
+          "icon": "languages",
+          "title": {
+            "fr": "Arabe · Français · Anglais",
+            "en": "Arabic · French · English"
+          },
+          "text": {
+            "fr": "Consultation dans votre langue",
+            "en": "Consultations in your language"
+          }
+        },
+        {
+          "icon": "car",
+          "title": {
+            "fr": "Accès facile",
+            "en": "Easy access"
+          },
+          "text": {
+            "fr": "Stationnement à proximité",
+            "en": "Parking nearby"
+          }
+        },
+        {
+          "icon": "clock",
+          "title": {
+            "fr": "Ouvert le samedi",
+            "en": "Open on Saturdays"
+          },
+          "text": {
+            "fr": "Toutes spécialités le matin",
+            "en": "All specialties in the morning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipe",
+      "type": "team",
+      "title": {
+        "fr": "Nos médecins",
+        "en": "Our doctors"
+      },
+      "intro": {
+        "fr": "Choisissez votre médecin dans le formulaire de rendez-vous.",
+        "en": "Choose your doctor in the appointment form."
+      }
+    },
+    {
+      "id": "specialites",
+      "type": "services",
+      "title": {
+        "fr": "Spécialités",
+        "en": "Specialties"
+      },
+      "items": [
+        {
+          "icon": "stethoscope",
+          "title": {
+            "fr": "Médecine générale",
+            "en": "General practice"
+          },
+          "text": {
+            "fr": "Consultations adultes et enfants.",
+            "en": "Adult and child consultations."
+          }
+        },
+        {
+          "icon": "baby",
+          "title": {
+            "fr": "Pédiatrie",
+            "en": "Paediatrics"
+          },
+          "text": {
+            "fr": "De la naissance à l'adolescence.",
+            "en": "From birth to adolescence."
+          }
+        },
+        {
+          "icon": "flower-2",
+          "title": {
+            "fr": "Gynécologie",
+            "en": "Gynaecology"
+          },
+          "text": {
+            "fr": "Suivi de la femme et de la grossesse.",
+            "en": "Women's health and pregnancy care."
+          }
+        },
+        {
+          "icon": "heart-pulse",
+          "title": {
+            "fr": "Cardiologie",
+            "en": "Cardiology"
+          },
+          "text": {
+            "fr": "Bilan et suivi cardiaque.",
+            "en": "Heart assessment and follow-up."
+          }
+        },
+        {
+          "icon": "scan",
+          "title": {
+            "fr": "Radiologie",
+            "en": "Radiology"
+          },
+          "text": {
+            "fr": "Imagerie sur place, résultats rapides.",
+            "en": "On-site imaging, quick results."
+          }
+        },
+        {
+          "icon": "test-tube",
+          "title": {
+            "fr": "Prélèvements",
+            "en": "Blood tests"
+          },
+          "text": {
+            "fr": "Prélèvements sanguins le matin, à jeun.",
+            "en": "Fasting blood samples in the morning."
+          }
+        }
+      ]
+    },
+    {
+      "id": "centre",
+      "type": "about",
+      "title": {
+        "fr": "Le centre",
+        "en": "The centre"
+      },
+      "text": {
+        "fr": "Le Centre Médical Les Oliviers réunit cinq médecins spécialistes dans des locaux modernes et accessibles, avec un secrétariat commun.\n\nLes dossiers sont partagés entre les médecins du centre, avec votre accord, pour un suivi coordonné.",
+        "en": "Les Oliviers Medical Centre brings five specialists together in modern, accessible premises with a shared front desk.\n\nWith your consent, records are shared between the centre's doctors for coordinated care."
+      },
+      "image": ""
+    },
+    {
+      "id": "photos",
+      "type": "gallery",
+      "title": {
+        "fr": "Le centre en images",
+        "en": "The centre in pictures"
+      },
+      "images": [
+        {
+          "src": "",
+          "caption": {
+            "fr": "Accueil",
+            "en": "Reception"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Salle d'attente",
+            "en": "Waiting room"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Radiologie",
+            "en": "Radiology"
+          }
+        },
+        {
+          "src": "",
+          "caption": {
+            "fr": "Consultation",
+            "en": "Consultation room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": {
+        "fr": "Questions fréquentes",
+        "en": "Frequently asked questions"
+      },
+      "items": [
+        {
+          "q": {
+            "fr": "Puis-je voir plusieurs médecins le même jour ?",
+            "en": "Can I see several doctors on the same day?"
+          },
+          "a": {
+            "fr": "Oui, le secrétariat peut regrouper vos rendez-vous et examens sur une même demi-journée.",
+            "en": "Yes, the front desk can group your appointments and tests in the same half-day."
+          }
+        },
+        {
+          "q": {
+            "fr": "Que dois-je apporter à mon premier rendez-vous ?",
+            "en": "What should I bring to my first appointment?"
+          },
+          "a": {
+            "fr": "Votre carte d'identité, votre carnet CNAM ou attestation d'assurance, vos ordonnances en cours et vos derniers examens (analyses, radios).",
+            "en": "Your ID card, CNAM booklet or insurance certificate, current prescriptions and recent test results (lab work, X-rays)."
+          }
+        },
+        {
+          "q": {
+            "fr": "Le cabinet est-il conventionné CNAM ?",
+            "en": "Is the practice approved by CNAM?"
+          },
+          "a": {
+            "fr": "Oui. Pensez à apporter votre carnet de soins CNAM et votre carte d'identité lors de la consultation.",
+            "en": "Yes. Please bring your CNAM care booklet and ID card to your appointment."
+          }
+        }
+      ]
+    }
+  ],
+  "hours": [
+    {
+      "d": 0,
+      "closed": true
+    },
+    {
+      "d": 1,
+      "o": "08:00",
+      "c": "19:00",
+      "o2": "",
+      "c2": ""
+    },
+    {
+      "d": 2,
+      "o": "08:00",
+      "c": "19:00",
+      "o2": "",
+      "c2": ""
+    },
+    {
+      "d": 3,
+      "o": "08:00",
+      "c": "19:00",
+      "o2": "",
+      "c2": ""
+    },
+    {
+      "d": 4,
+      "o": "08:00",
+      "c": "19:00",
+      "o2": "",
+      "c2": ""
+    },
+    {
+      "d": 5,
+      "o": "08:00",
+      "c": "19:00",
+      "o2": "",
+      "c2": ""
+    },
+    {
+      "d": 6,
+      "o": "08:00",
+      "c": "13:00"
+    }
+  ],
+  "contact": {
+    "phone": "+216 71 000 010",
+    "phone2": "+216 71 000 011",
+    "whatsapp": "21600000000",
+    "email": "accueil@centre-demo.tn",
+    "address": {
+      "fr": "Centre Urbain Nord, Immeuble Les Oliviers, 1082 Tunis",
+      "en": "Centre Urbain Nord, Les Oliviers building, 1082 Tunis"
+    },
+    "mapQuery": "Centre Urbain Nord, Tunis",
+    "cnam": true,
+    "note": {
+      "fr": "Secrétariat joignable en continu de 8 h à 19 h.",
+      "en": "Front desk available from 8 am to 7 pm."
+    }
+  },
+  "booking": {
+    "form": true,
+    "whatsapp": true,
+    "medtn": "https://www.med.tn/",
+    "dabadoc": "https://www.dabadoc.com/tn/"
+  }
+}
