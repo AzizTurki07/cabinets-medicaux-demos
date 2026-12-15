@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Put YOUR WhatsApp number here (216XXXXXXXX) so demo booking requests reach your phone.
-const DEMO_WHATSAPP = "21600000000";
+const DEMO_WHATSAPP = "21694827584";
 
 const b = (fr, en) => ({ fr, en });
 const it = (icon, fr, en, tfr, ten) => ({ icon, title: b(fr, en), text: b(tfr, ten) });
