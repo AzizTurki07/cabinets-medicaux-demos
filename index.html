@@ -79,6 +79,18 @@
   .cbox.wa { background: #25d366; border-color: #25d366; color: #fff; }
   .cbox.wa small { color: rgba(255, 255, 255, 0.85); }
   .cbox.wa svg { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .costs-h { font-size: 1.25rem; margin: 48px 0 6px; }
+  .costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 960px; }
+  .cost { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .cost .dom svg { width: 16px; height: 16px; margin-right: 6px; }
+  .cost .dom { display: inline-flex; align-items: center; font-weight: 700; color: var(--mut); font-size: 0.95rem; }
+  .cost .dom b { color: var(--p); }
+  .cost .amt { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; }
+  .cost .amt small { font-size: 0.85rem; color: var(--mut); font-weight: 600; letter-spacing: 0; }
+  .cost p { margin: 0; color: var(--mut); font-size: 0.9rem; }
+  .cost.free { background: #f0fdf4; border-color: #bbf7d0; }
+  .cost.free .amt { color: #15803d; }
+  .fine { color: var(--mut); font-size: 0.8rem; margin: 10px 0 0; }
   .hcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
   footer { padding: 32px 0 48px; color: var(--mut); font-size: 0.85rem; }
 </style>
@@ -157,6 +169,26 @@
         </ul>
       </div>
     </div>
+    <h3 class="costs-h">Mise en ligne : frais annuels</h3>
+    <p class="sub" style="margin-bottom:18px">Le nom de domaine (l'adresse du site) est acheté au nom du médecin, qui en reste propriétaire. Je vous accompagne lors de l'achat et de la mise en ligne.</p>
+    <div class="costs">
+      <div class="cost">
+        <span class="dom">dr-nom<b>.tn</b></span>
+        <div class="amt">≈ 15 <small>DT TTC / an</small></div>
+        <p>Recommandé : l'adresse tunisienne, idéale pour une patientèle en Tunisie.</p>
+      </div>
+      <div class="cost">
+        <span class="dom">dr-nom<b>.com</b></span>
+        <div class="amt">≈ 32 <small>DT TTC la 1re année</small></div>
+        <p>Puis ≈ 54 DT TTC / an. Utile si vous recevez des patients de l'étranger.</p>
+      </div>
+      <div class="cost free">
+        <span class="dom"><i data-lucide="server"></i>Hébergement & espace médecin</span>
+        <div class="amt">0 <small>DT</small></div>
+        <p>Hébergement sécurisé (HTTPS) et espace médecin inclus, sans abonnement.</p>
+      </div>
+    </div>
+    <p class="fine">Tarifs indicatifs du registrar OVHcloud Tunisie (décembre 2026), susceptibles d'évoluer. Paiement directement auprès du registrar.</p>
     <div class="note"><i data-lucide="info"></i><span>Les sites sont conçus pour rester informatifs, conformément au principe d'interdiction de la publicité médicale. Chaque médecin reste responsable du contenu publié et peut vérifier les règles auprès du Conseil National de l'Ordre des Médecins.</span></div>
   </div>
 </section>
