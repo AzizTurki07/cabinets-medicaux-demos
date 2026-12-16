@@ -19,6 +19,8 @@ ME = {
     "place": "Tunisie",
     "url": "https://azizturki07.github.io/cabinets-medicaux-demos/",
     "url_short": "azizturki07.github.io/cabinets-medicaux-demos",
+    "initials": "MAT",
+    "offer": ["Site bilingue français / anglais", "Rendez-vous par WhatsApp", "Espace médecin pour modifier le site"],
 }
 INK = "#123c33"     # deep green
 PAPER = "#f6f1e7"   # warm paper
@@ -54,18 +56,22 @@ html = f"""<!DOCTYPE html>
   .front .edge {{ position: absolute; left: 0; top: 0; bottom: 0; width: 7mm; background: var(--ink); }}
   .front .edge::after {{ content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 0.6mm; background: var(--gold); }}
   .front .safe {{ left: 13mm; }}
-  .front .mark {{ position: absolute; right: 0; top: -1mm; font-family: "Fraunces", serif; font-size: 15pt; color: var(--gold); line-height: 1; }}
+  .mono {{ display: grid; place-items: center; border-radius: 50%; font-family: "Fraunces", serif; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }}
+  .front .mono {{ position: absolute; right: 0; top: -1mm; width: 10mm; height: 10mm; border: 0.3mm solid var(--gold); color: var(--gold); font-size: 7pt; }}
+  .front ul {{ list-style: none; margin-top: 4.2mm; display: grid; gap: 1.5mm; font-size: 6.8pt; }}
+  .front li {{ display: flex; align-items: center; gap: 2mm; }}
+  .front li::before {{ content: ""; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--gold); flex: none; }}
   .front h1 {{ font-family: "Fraunces", serif; font-weight: 600; font-size: 14.5pt; letter-spacing: -0.01em; line-height: 1.1; }}
   .front .role {{ margin-top: 1.6mm; font-size: 6.2pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); opacity: 0.75; }}
-  .front .rule {{ width: 10mm; height: 0.35mm; background: var(--gold); margin: 3.6mm 0 0; }}
-  .front dl {{ position: absolute; left: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.1mm 3mm; font-size: 7.2pt; align-items: baseline; }}
+  .front .rule {{ width: 10mm; height: 0.35mm; background: var(--gold); margin: 3.2mm 0 0; }}
+  .front dl {{ position: absolute; left: 0; right: 0; bottom: 0; padding-top: 2.6mm; border-top: 0.2mm solid rgba(18,60,51,.15); display: grid; grid-template-columns: auto 1fr; gap: 1.1mm 3mm; font-size: 7.2pt; align-items: baseline; }}
   .front dt {{ font-size: 5.4pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }}
   .front dd {{ font-weight: 500; }}
 
   /* ---------- BACK ---------- */
   .back {{ background: var(--ink); color: var(--paper); }}
   .back .safe {{ display: grid; grid-template-columns: 1fr 27mm; gap: 5mm; align-items: center; }}
-  .back .rx {{ font-family: "Fraunces", serif; font-size: 22pt; color: var(--gold); line-height: 1; }}
+  .back .mono {{ width: 11mm; height: 11mm; border: 0.3mm solid var(--gold); color: var(--gold); font-size: 7.6pt; }}
   .back h2 {{ font-family: "Fraunces", serif; font-weight: 400; font-size: 13pt; line-height: 1.15; margin-top: 2mm; }}
   .back p {{ font-size: 6.6pt; line-height: 1.45; opacity: 0.85; margin-top: 2.4mm; }}
   .back .url {{ font-size: 5.3pt; opacity: 0.6; margin-top: 2mm; letter-spacing: 0.01em; word-break: break-all; }}
@@ -89,10 +95,11 @@ html = f"""<!DOCTYPE html>
   <section class="sheet front">
     <span class="edge"></span>
     <div class="safe">
-      <span class="mark">℞</span>
+      <span class="mono">{ME['initials']}</span>
       <h1>{ME['name']}</h1>
       <div class="role">{ME['role']}</div>
       <div class="rule"></div>
+      <ul>{''.join(f"<li>{x}</li>" for x in ME['offer'])}</ul>
       <dl>
         <dt>Tél. &amp; WhatsApp</dt><dd>{ME['phone']}</dd>
         <dt>E-mail</dt><dd>{ME['email']}</dd>
@@ -104,9 +111,9 @@ html = f"""<!DOCTYPE html>
   <section class="sheet back">
     <div class="safe">
       <div>
-        <div class="rx">℞</div>
+        <div class="mono">{ME['initials']}</div>
         <h2>Votre cabinet,<br>en ligne.</h2>
-        <p>Site bilingue, rendez-vous WhatsApp, espace médecin. Scannez pour voir 10 sites de démonstration.</p>
+        <p>Scannez le code pour visiter 10 sites de démonstration, toutes spécialités.</p>
         <div class="url">{ME['url_short']}</div>
       </div>
       <div>
